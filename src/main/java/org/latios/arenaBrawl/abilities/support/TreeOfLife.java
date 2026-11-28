@@ -81,14 +81,14 @@ public class TreeOfLife implements Ability {
         Block targetBlock = player.getTargetBlockExact((int) maxPlacementRange);
 
         if (targetBlock == null || !targetBlock.getType().isSolid()) {
-            player.sendMessage(MessageUtils.noValidBlock());
+            player.sendMessage(MessageUtils.arenaPrefix() + MessageUtils.noValidBlock());
             return false;
         }
 
         Block placementBlock = targetBlock.getRelative(BlockFace.UP);
 
         if (!isReplaceable(placementBlock.getType())) {
-            player.sendMessage(MessageUtils.noValidBlock());
+            player.sendMessage(MessageUtils.arenaPrefix() + MessageUtils.noValidBlock());
             return false;
         }
 

@@ -93,7 +93,7 @@ public class Treason implements Ability {
         Player target = AbilityTargeting.findEnemyAlongRay(player, teamManager, maxRange);
 
         if (target == null) {
-            player.sendMessage(MessageUtils.noValidPlayer());
+            player.sendMessage(MessageUtils.arenaPrefix() + MessageUtils.noValidPlayer());
             return false;
         }
 
@@ -105,8 +105,7 @@ public class Treason implements Ability {
         target.getWorld().spawnParticle(Particle.DUST, target.getLocation().add(0, 1.0, 0), 40, 0.4, 0.8, 0.4, 0,
                 new Particle.DustOptions(Color.fromRGB(190, 0, 30), 1.4f));
 
-        target.sendMessage("§eTreason§e marked you! Your healing is blocked and your damage is being redirected.");
-        player.sendMessage("§eYou marked " + target.getName() + "§e with §eTreason§e!");
+        target.sendMessage(MessageUtils.arenaPrefix() + "§eTreason§e marked you! Your healing is blocked and your damage is being redirected.");
 
         startMarkParticles(target);
 

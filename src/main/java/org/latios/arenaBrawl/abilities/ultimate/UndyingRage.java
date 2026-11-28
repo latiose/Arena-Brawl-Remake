@@ -11,6 +11,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.plugin.Plugin;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.latios.arenaBrawl.abilities.Ability;
+import org.latios.arenaBrawl.general.MessageUtils;
 import org.latios.arenaBrawl.abilities.AbilityCost;
 import org.latios.arenaBrawl.abilities.AbilityStat;
 import org.latios.arenaBrawl.abilities.CooldownManager;
@@ -129,9 +130,9 @@ public class UndyingRage implements Ability {
                         || expiredNaturally) {
                     ACTIVE_FLOORS.remove(uuid);
                     if (expiredNaturally && player.isOnline()) {
-                        player.sendMessage(Component.text("Your ", NamedTextColor.YELLOW)
+                        player.sendMessage(MessageUtils.arenaPrefixComponent().append(Component.text("Your ", NamedTextColor.YELLOW)
                                 .append(Component.text("UNDYING RAGE", NamedTextColor.RED, TextDecoration.BOLD))
-                                .append(Component.text(" has expired!", NamedTextColor.YELLOW)));
+                                .append(Component.text(" has expired!", NamedTextColor.YELLOW))));
                     }
                     cancel();
                     return;

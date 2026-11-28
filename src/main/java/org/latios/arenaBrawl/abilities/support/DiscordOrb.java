@@ -59,7 +59,7 @@ public class DiscordOrb implements Ability {
         Player target = AbilityTargeting.findEnemyAlongRay(player, teamManager, maxRange);
 
         if (target == null) {
-            player.sendMessage(MessageUtils.noValidPlayer());
+            player.sendMessage(MessageUtils.arenaPrefix() + MessageUtils.noValidPlayer());
             return false;
         }
 
@@ -85,8 +85,7 @@ public class DiscordOrb implements Ability {
         damageVulnerabilityManager.applyVulnerability(target, damageBonus, durationSeconds * 1000L, getName());
         target.getWorld().playSound(target.getLocation(), Sound.ENTITY_WITHER_SHOOT, 10.0f, 1.8f);
         target.getWorld().playSound(target.getLocation(), Sound.ENTITY_ELDER_GUARDIAN_CURSE, 10.0f, 1.5f);
-        caster.sendMessage(MessageUtils.positive() + String.format("§3Marked %s §3with §5Discord Orb§3!", target.getName()));
-        target.sendMessage(MessageUtils.negative() + String.format("§3%s afflicted you with §5Discord Orb§3!", caster.getName()));
+        target.sendMessage(MessageUtils.arenaPrefix() + MessageUtils.negative() + String.format("§3%s afflicted you with §5Discord Orb§3!", caster.getName()));
 
         new BukkitRunnable() {
             @Override

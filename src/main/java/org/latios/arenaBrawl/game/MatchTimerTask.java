@@ -2,6 +2,7 @@ package org.latios.arenaBrawl.game;
 
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitRunnable;
+import org.latios.arenaBrawl.general.MessageUtils;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -29,7 +30,7 @@ public class MatchTimerTask extends BukkitRunnable {
             if (!match.isDoubleDamageActive() && elapsed >= DOUBLE_DAMAGE_AT_MILLIS) {
                 match.setDoubleDamageActive(true);
                 for (Player player : match.getAllPlayers()) {
-                    if (player.isOnline()) player.sendMessage("§c§lDOUBLE DAMAGE IS NOW ACTIVE FOR EVERYONE!");
+                    if (player.isOnline()) player.sendMessage(MessageUtils.arenaPrefix() + "§c§lDOUBLE DAMAGE IS NOW ACTIVE FOR EVERYONE!");
                 }
             }
 

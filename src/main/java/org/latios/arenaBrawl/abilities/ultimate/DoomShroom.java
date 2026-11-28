@@ -106,14 +106,14 @@ public class DoomShroom implements Ability {
         Block targetBlock = player.getTargetBlockExact((int) Math.ceil(maxPlacementRange));
 
         if (targetBlock == null || !targetBlock.getType().isSolid()) {
-            player.sendMessage(MessageUtils.noValidBlock());
+            player.sendMessage(MessageUtils.arenaPrefix() + MessageUtils.noValidBlock());
             return false;
         }
 
         Block placementBlock = targetBlock.getRelative(BlockFace.UP);
 
         if (!isReplaceable(placementBlock.getType())) {
-            player.sendMessage(MessageUtils.noValidBlock());
+            player.sendMessage(MessageUtils.arenaPrefix() + MessageUtils.noValidBlock());
             return false;
         }
 

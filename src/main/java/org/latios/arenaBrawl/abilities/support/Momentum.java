@@ -97,7 +97,7 @@ public class Momentum implements Ability {
         task.cancel();
         if (player.isOnline()) {
             if (message != null) {
-                player.sendMessage(message);
+                player.sendMessage(MessageUtils.arenaPrefix() + message);
             }
             player.getWorld().playSound(player.getLocation(), Sound.BLOCK_BEACON_DEACTIVATE, 0.7f, 1.3f);
         }

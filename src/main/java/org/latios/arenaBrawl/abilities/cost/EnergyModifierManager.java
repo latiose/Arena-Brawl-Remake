@@ -4,6 +4,7 @@ import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextDecoration;
 import org.bukkit.entity.Player;
+import org.latios.arenaBrawl.general.MessageUtils;
 import org.latios.arenaBrawl.general.StatusBarUtil;
 
 import java.util.HashMap;
@@ -124,7 +125,7 @@ public class EnergyModifierManager {
         Component expireMessage = Component.text("Your ", NamedTextColor.YELLOW)
                 .append(Component.text(entry.title, NamedTextColor.AQUA, TextDecoration.BOLD))
                 .append(Component.text(" has expired!", NamedTextColor.YELLOW));
-        player.sendMessage(expireMessage);
+        player.sendMessage(MessageUtils.arenaPrefixComponent().append(expireMessage));
     }
 
     public void clear(Player player) {

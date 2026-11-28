@@ -74,7 +74,7 @@ public class ShockMine implements Ability {
     public boolean activate(Player player) {
         RayTraceResult result = player.rayTraceBlocks(maxRange);
         if (result == null || result.getHitBlock() == null) {
-            player.sendMessage(MessageUtils.noValidBlock());
+            player.sendMessage(MessageUtils.arenaPrefix() + MessageUtils.noValidBlock());
             return false;
         }
 

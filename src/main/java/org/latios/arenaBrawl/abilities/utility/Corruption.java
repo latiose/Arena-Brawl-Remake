@@ -71,15 +71,13 @@ public class Corruption implements Ability {
                     100.0
             );
             if (!applied) {
-                player.sendMessage(MessageUtils.negative()
-                        + "§3" + target.getName() + " is already affected by a debuff.");
                 continue;
             }
 
             appliedToAny = true;
             target.getWorld().spawnParticle(Particle.SMOKE, target.getLocation().add(0, 1, 0), 15);
-            player.sendMessage(MessageUtils.positive() + "§3You corrupted §3" + target.getName() + "§3!");
-            target.sendMessage(MessageUtils.negative() + "§3You were hit by §a" + player.getName()
+            player.sendMessage(MessageUtils.arenaPrefix() + MessageUtils.positive() + "§3You corrupted §3" + target.getName() + "§3!");
+            target.sendMessage(MessageUtils.arenaPrefix() + MessageUtils.negative() + "§3You were hit by §a" + player.getName()
                     + "§3's Corruption! Cannot heal for " + (durationMillis / 1000L) + "s.");
         }
 

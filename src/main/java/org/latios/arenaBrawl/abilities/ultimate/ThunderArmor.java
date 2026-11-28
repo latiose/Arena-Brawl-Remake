@@ -110,7 +110,6 @@ public class ThunderArmor implements Ability, MeleeHitEffect {
         player.getWorld().playSound(loc, Sound.BLOCK_BEACON_ACTIVATE, 1.0f, 0.8f);
 
         shieldManager.applyShield(player, damageReduction, durationMillis, SHIELD_TITLE);
-        player.sendMessage(MessageUtils.positive() + "§3Thunder Armor surrounds you with lightning!");
 
         Location body = loc.clone().add(0, 1.0, 0);
         player.getWorld().spawnParticle(Particle.ELECTRIC_SPARK, body, 40, 0.4, 0.8, 0.4, 0.15);

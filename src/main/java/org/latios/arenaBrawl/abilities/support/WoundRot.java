@@ -93,14 +93,14 @@ public class WoundRot implements Ability {
         }
 
         if (targets.isEmpty()) {
-            player.sendMessage(MessageUtils.noValidPlayer());
+            player.sendMessage(MessageUtils.arenaPrefix() + MessageUtils.noValidPlayer());
             return false;
         }
 
         player.getWorld().playSound(center, Sound.BLOCK_SCULK_SPREAD, 2.0f, 0.6f);
 
         for (Player target : targets) {
-            target.sendMessage(MessageUtils.negative() + "§3You are rotted! Any healing you receive will damage you instead!");
+            target.sendMessage(MessageUtils.arenaPrefix() + MessageUtils.negative() + "§3You are rotted! Any healing you receive will damage you instead!");
             playerHealthManager.markRot(target, player, durationMs);
             long myExpiry = playerHealthManager.getRotMarkExpiry(target);
 
@@ -119,7 +119,7 @@ public class WoundRot implements Ability {
                     if (expiry != null && expiry != myExpiry) return;
 
                     playerHealthManager.clearRotMark(target);
-                    target.sendMessage(MessageUtils.positive() + "§3The rot in your wounds has burned out!");
+                    target.sendMessage(MessageUtils.arenaPrefix() + MessageUtils.positive() + "§3The rot in your wounds has burned out!");
                     target.getWorld().spawnParticle(Particle.COMPOSTER,
                             target.getLocation().add(0, 1, 0), 25, 0.3, 0.6, 0.3, 0.0);
                 }

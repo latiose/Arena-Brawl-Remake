@@ -101,34 +101,34 @@ public class RuneManager {
                 int amplifier = config.getInt("amplifier", 2);
 
                 speedBuffManager.applyBuff(attacker, amplifier, durationTicks * 50L);
-                attacker.sendMessage("§eYour §f" + rune.getDisplayName() + " §ewas activated!");
+                attacker.sendMessage(MessageUtils.arenaPrefix() + "§eYour §f" + rune.getDisplayName() + " §ewas activated!");
                 attacker.playSound(attacker.getLocation(), Sound.ENTITY_ZOMBIE_INFECT, 1.0f, 1.0f);
                 return 1.0;
             }
             case SLOW -> {
                 long durationTicks = config.getLong("duration-ticks", 3000);
                 debuffManager.tryApply(victim, DebuffType.SLOW, durationTicks);
-                attacker.sendMessage("§eYour §5" + rune.getDisplayName() + " §ewas activated!");
+                attacker.sendMessage(MessageUtils.arenaPrefix() + "§eYour §5" + rune.getDisplayName() + " §ewas activated!");
                 attacker.playSound(attacker.getLocation(), Sound.ENTITY_ZOMBIE_INFECT, 1.0f, 1.0f);
                 return 1.0;
             }
             case DAMAGE -> {
                 double multiplier = config.getDouble("damage-multiplier", 2.0);
-                attacker.sendMessage("§eYour §c" + rune.getDisplayName() + " §ewas activated!");
+                attacker.sendMessage(MessageUtils.arenaPrefix() + "§eYour §c" + rune.getDisplayName() + " §ewas activated!");
                 attacker.playSound(attacker.getLocation(), Sound.ENTITY_ZOMBIE_INFECT, 1.0f, 1.0f);
                 return multiplier;
             }
             case ENERGY -> {
                 double amount = config.getDouble("energy-amount", 10.0);
                 energyManager.addEnergy(attacker, amount);
-                attacker.sendMessage("§eYour §e" + rune.getDisplayName() + " §ewas activated!");
+                attacker.sendMessage(MessageUtils.arenaPrefix() + "§eYour §e" + rune.getDisplayName() + " §ewas activated!");
                 attacker.playSound(attacker.getLocation(), Sound.ENTITY_ZOMBIE_INFECT, 1.0f, 1.0f);
                 return 1.0;
             }
             case IMMOBILIZE -> {
                 long durationMillis = config.getLong("duration-ticks", 3000);
                 debuffManager.tryApply(victim, DebuffType.IMMOBILIZE, durationMillis);
-                attacker.sendMessage("§eYour §a" + rune.getDisplayName() + " §ewas activated!");
+                attacker.sendMessage(MessageUtils.arenaPrefix() + "§eYour §a" + rune.getDisplayName() + " §ewas activated!");
                 attacker.playSound(attacker.getLocation(), Sound.ENTITY_ZOMBIE_INFECT, 1.0f, 1.0f);
                 return 1.0;
             }
@@ -142,14 +142,14 @@ public class RuneManager {
                     } while (newSlot == currentSlot);
                     attacker.playSound(attacker.getLocation(), Sound.ENTITY_ZOMBIE_INFECT, 1.0f, 1.0f);
                     victim.getInventory().setHeldItemSlot(newSlot);
-                    attacker.sendMessage("§eYour §0" + rune.getDisplayName() + " §ewas activated!");
+                    attacker.sendMessage(MessageUtils.arenaPrefix() + "§eYour §0" + rune.getDisplayName() + " §ewas activated!");
                 }
                 return 1.0;
             }
             case HEALING -> {
                 double healAmount = config.getDouble("heal-amount", 20.0);
                 healthManager.heal(attacker, healAmount);
-                attacker.sendMessage("§eYour §a" + rune.getDisplayName() + " §ewas activated!");
+                attacker.sendMessage(MessageUtils.arenaPrefix() + "§eYour §a" + rune.getDisplayName() + " §ewas activated!");
                 attacker.playSound(attacker.getLocation(), Sound.ENTITY_ZOMBIE_INFECT, 1.0f, 1.0f);
                 return 1.0;
             }
@@ -157,7 +157,7 @@ public class RuneManager {
                 long durationMillis = config.getLong("duration-ticks", 4000);
                 double bonusMultiplier = config.getDouble("bonus-multiplier", 0.30);
                 damageVulnerabilityManager.applyVulnerability(victim, bonusMultiplier, durationMillis, rune.getDisplayName());
-                attacker.sendMessage("§eYour §6" + rune.getDisplayName() + " §ewas activated!");
+                attacker.sendMessage(MessageUtils.arenaPrefix() + "§eYour §6" + rune.getDisplayName() + " §ewas activated!");
                 attacker.playSound(attacker.getLocation(), Sound.ENTITY_ZOMBIE_INFECT, 1.0f, 1.0f);
                 return 1.0;
             }
@@ -165,7 +165,7 @@ public class RuneManager {
                 long durationMillis = config.getLong("duration-ms", 5000L);
                 HungerImmunity.apply(attacker, durationMillis);
                 attacker.setFoodLevel(HungerManager.MAX_HUNGER);
-                attacker.sendMessage("§eYour §6" + rune.getDisplayName() + " §ewas activated!");
+                attacker.sendMessage(MessageUtils.arenaPrefix() + "§eYour §6" + rune.getDisplayName() + " §ewas activated!");
                 attacker.playSound(attacker.getLocation(), Sound.ENTITY_ZOMBIE_INFECT, 1.0f, 1.0f);
                 return 1.0;
             }
@@ -179,7 +179,7 @@ public class RuneManager {
                         // Removes the bars and blocks regeneration so the loss isn't undone next tick.
                         HungerSuppression.starve(victim, hungerBars, noRegenMillis);
                     }
-                    attacker.sendMessage("§eYour §8" + rune.getDisplayName() + " §ewas activated!");
+                    attacker.sendMessage(MessageUtils.arenaPrefix() + "§eYour §8" + rune.getDisplayName() + " §ewas activated!");
                     attacker.playSound(attacker.getLocation(), Sound.ENTITY_ZOMBIE_INFECT, 1.0f, 1.0f);
                 }
                 return 1.0;
@@ -190,11 +190,11 @@ public class RuneManager {
                     for (Player online : matchPlayers) {
                         if (!online.isOnline()) continue;
                         online.playSound(online.getLocation(), Sound.ENTITY_WITHER_SPAWN, 0.7f, 1.4f);
-                        online.sendMessage("§4§l" + attacker.getName() + " §4activated the §c"
+                        online.sendMessage(MessageUtils.arenaPrefix() + "§4§l" + attacker.getName() + " §4activated the §c"
                                 + rune.getDisplayName() + "§4§l and One Shot §b" + victim.getName() + "§4§l!");
                     }
 
-                    victim.sendMessage("§4§lYou were One Shot §4by " + attacker.getName() + "!");
+                    victim.sendMessage(MessageUtils.arenaPrefix() + "§4§lYou were One Shot §4by " + attacker.getName() + "!");
                     victim.getWorld().strikeLightningEffect(victim.getLocation());
                     healthManager.damage(victim, healthManager.getHealth(victim), attacker);
                 }
@@ -228,7 +228,7 @@ public class RuneManager {
 
 
         combatService.applyAbilityDamage(victim, attacker, reflected, "Rune of Thorns", attacker.getLocation());
-        victim.sendMessage("§eYour §4" + equipped.getDisplayName() + " §ewas activated!");
+        victim.sendMessage(MessageUtils.arenaPrefix() + "§eYour §4" + equipped.getDisplayName() + " §ewas activated!");
         victim.playSound(victim.getLocation(), Sound.ENTITY_ZOMBIE_INFECT, 1.0f, 1.0f);
 
     }

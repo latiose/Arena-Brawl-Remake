@@ -45,7 +45,7 @@ public class Polymorph implements Ability {
         Player target = AbilityTargeting.findEnemyAlongRay(player, teamManager, range);
 
         if (target == null) {
-            player.sendMessage(MessageUtils.noValidPlayer());
+            player.sendMessage(MessageUtils.arenaPrefix() + MessageUtils.noValidPlayer());
             return false;
         }
 
@@ -53,8 +53,8 @@ public class Polymorph implements Ability {
 
         target.getWorld().spawnParticle(Particle.POOF, target.getLocation(), 25);
         target.getWorld().playSound(target.getLocation(), Sound.ENTITY_SHEEP_AMBIENT, 10.0f, 1.0f);
-        player.sendMessage("§eYour polymorph ability turned " + target.getName() + " into a sheep!");
-        target.sendMessage("§e" + player.getName() + "'s polymorph ability turned you into a sheep!");
+        player.sendMessage(MessageUtils.arenaPrefix() + "§eYour polymorph ability turned " + target.getName() + " into a sheep!");
+        target.sendMessage(MessageUtils.arenaPrefix() + "§e" + player.getName() + "'s polymorph ability turned you into a sheep!");
 
         return true;
     }

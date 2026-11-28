@@ -77,13 +77,13 @@ public class Impregnation implements Ability {
         Player ally = AbilityTargeting.findAllyAlongRay(player, teamManager, range);
 
         if (ally == null) {
-            player.sendMessage(MessageUtils.noValidPlayer());
+            player.sendMessage(MessageUtils.arenaPrefix() + MessageUtils.noValidPlayer());
             return false;
         }
 
         startPregnancy(player, ally);
 
-        ally.sendMessage("§a" + player.getName() + " §eimpregnated you! You will give birth in "
+        ally.sendMessage(MessageUtils.arenaPrefix() + "§a" + player.getName() + " §eimpregnated you! You will give birth in "
                 + (gestationMillis / 1000L) + "s if you survive.");
 
         player.getWorld().playSound(player.getLocation(), Sound.ENTITY_ALLAY_AMBIENT_WITHOUT_ITEM, 1.0f, 1.2f);

@@ -10,6 +10,7 @@ import org.bukkit.Sound;
 import org.bukkit.World;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.Plugin;
+import org.latios.arenaBrawl.general.MessageUtils;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.latios.arenaBrawl.abilities.*;
 import org.latios.arenaBrawl.abilities.config.AbilityConfig;
@@ -110,7 +111,7 @@ public class Berserk implements Ability {
                         Component expireMessage = Component.text("Your ", NamedTextColor.YELLOW)
                                 .append(Component.text("BERSERK", NamedTextColor.RED, TextDecoration.BOLD))
                                 .append(Component.text(" has expired!", NamedTextColor.YELLOW));
-                        player.sendMessage(expireMessage);
+                        player.sendMessage(MessageUtils.arenaPrefixComponent().append(expireMessage));
                     }
                     cancel();
                     return;

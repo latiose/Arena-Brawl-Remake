@@ -102,7 +102,9 @@ public class Blueprints {
         for (int y = 0; y <= 2; y++) {
             for (int x = -2; x <= 2; x++) {
                 for (int z = -2; z <= 2; z++) {
-                    if (Math.abs(x) != 2 && Math.abs(z) != 2) continue;
+                    boolean wall = Math.abs(x) == 2 || Math.abs(z) == 2;
+                    boolean ceiling = y == 2;
+                    if (!wall && !ceiling) continue;
                     offsets.add(new StructureBlueprint.BlockOffset(x, y, z, Material.GLASS));
                 }
             }

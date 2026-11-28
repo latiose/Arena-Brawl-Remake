@@ -1,5 +1,7 @@
 package org.latios.arenaBrawl.abilities;
 
+import org.latios.arenaBrawl.general.MessageUtils;
+
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -60,16 +62,20 @@ public class AbilityTriggerListener implements Listener {
 
         Ability currentAbility = abilityManager.getAbility(player, abilitySlot);
 
-        if (debuffManager.hasDebuff(player, DebuffType.POLYMORPH)
-                || debuffManager.hasDebuff(player, DebuffType.STUN)
-                || debuffManager.hasDebuff(player, DebuffType.SLEEP)
-                || debuffManager.hasDebuff(player, DebuffType.SILENCE)) {
+        String disabledReason = null;
+        if (debuffManager.hasDebuff(player, DebuffType.POLYMORPH)) {
+            disabledReason = "MORPHED";
+        } else if (debuffManager.hasDebuff(player, DebuffType.STUN)) {
+            disabledReason = "STUNNED";
+        } else if (debuffManager.hasDebuff(player, DebuffType.SLEEP)) {
+            disabledReason = "ASLEEP";
+        } else if (debuffManager.hasDebuff(player, DebuffType.SILENCE)) {
+            disabledReason = "SILENCED";
+        }
 
-            if (!(currentAbility instanceof UsableWhileDisabled)) {
-
-                player.sendMessage("§cYou can't use abilities right now!");
-                return;
-            }
+        if (disabledReason != null && !(currentAbility instanceof UsableWhileDisabled)) {
+            player.sendMessage(MessageUtils.arenaPrefix() + "§cYou can't use abilities while " + disabledReason + "!");
+            return;
         }
 
         if (abilitySlot == AbilitySlot.OFFENSIVE) {

@@ -8,6 +8,7 @@ import org.bukkit.Particle;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import org.latios.arenaBrawl.abilities.Ability;
+import org.latios.arenaBrawl.general.MessageUtils;
 import org.latios.arenaBrawl.abilities.AbilityCost;
 import org.latios.arenaBrawl.abilities.AbilitySlot;
 import org.latios.arenaBrawl.abilities.AbilityStat;
@@ -92,13 +93,13 @@ public class Improvement implements Ability {
         player.getWorld().spawnParticle(Particle.END_ROD, loc.clone().add(0, 1.0, 0),
                 25, 0.4, 0.8, 0.4, 0.05);
 
-        player.sendMessage(Component.text("Your ", NamedTextColor.YELLOW)
+        player.sendMessage(MessageUtils.arenaPrefixComponent().append(Component.text("Your ", NamedTextColor.YELLOW)
                 .append(Component.text("IMPROVEMENT", NamedTextColor.YELLOW, TextDecoration.BOLD))
                 .append(Component.text(" empowered your ", NamedTextColor.YELLOW))
                 .append(Component.text(formatSlot(slot), NamedTextColor.AQUA, TextDecoration.BOLD))
                 .append(Component.text(" ability! Its cost is reduced by ", NamedTextColor.YELLOW))
                 .append(Component.text(Math.round(discount * 100) + "%", NamedTextColor.YELLOW, TextDecoration.BOLD))
-                .append(Component.text("!", NamedTextColor.YELLOW)));
+                .append(Component.text("!", NamedTextColor.YELLOW))));
 
         return true;
     }

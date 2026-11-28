@@ -73,7 +73,7 @@ public class HealingTotem implements Ability {
         Block targetBlock = player.getTargetBlockExact(7);
 
         if (targetBlock == null || !targetBlock.getType().isSolid()) {
-            player.sendMessage(MessageUtils.noValidBlock());
+            player.sendMessage(MessageUtils.arenaPrefix() + MessageUtils.noValidBlock());
             return false;
         }
 
@@ -81,7 +81,7 @@ public class HealingTotem implements Ability {
         Block topBlock = baseBlock.getRelative(0, 1, 0);
 
         if (baseBlock.getType().isSolid() || topBlock.getType().isSolid()) {
-            player.sendMessage(MessageUtils.noValidBlock());
+            player.sendMessage(MessageUtils.arenaPrefix() + MessageUtils.noValidBlock());
             return false;
         }
         var structure = new HealingTotemStructure(player, baseBlock.getLocation(), teamManager, healthManager,

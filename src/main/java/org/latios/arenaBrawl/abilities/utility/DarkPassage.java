@@ -55,7 +55,7 @@ public class DarkPassage implements Ability {
     public boolean activate(Player player) {
         Block targetBlock = player.getTargetBlockExact((int) maxRange);
         if (targetBlock == null) {
-            player.sendMessage(MessageUtils.noValidBlock());
+            player.sendMessage(MessageUtils.arenaPrefix() + MessageUtils.noValidBlock());
             return false;
         }
 

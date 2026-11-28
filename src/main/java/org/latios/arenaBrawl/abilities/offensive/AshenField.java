@@ -90,12 +90,12 @@ public class AshenField implements Ability {
         );
 
         if (result == null || result.getHitBlock() == null) {
-            player.sendMessage(MessageUtils.noValidBlock());
+            player.sendMessage(MessageUtils.arenaPrefix() + MessageUtils.noValidBlock());
             return false;
         }
 
         if (result.getHitBlockFace() != null && result.getHitBlockFace().getModY() < 0) {
-            player.sendMessage(MessageUtils.noValidBlock());
+            player.sendMessage(MessageUtils.arenaPrefix() + MessageUtils.noValidBlock());
             return false;
         }
 

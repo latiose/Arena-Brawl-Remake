@@ -75,7 +75,7 @@ public class VitalSiphon implements Ability {
     public boolean activate(Player player) {
         Player target = findTarget(player);
         if (target == null) {
-            player.sendMessage(MessageUtils.noValidPlayer());
+            player.sendMessage(MessageUtils.arenaPrefix() + MessageUtils.noValidPlayer());
             return false;
         }
 

@@ -1,5 +1,7 @@
 package org.latios.arenaBrawl.abilities.support;
 
+import org.latios.arenaBrawl.general.MessageUtils;
+
 import org.bukkit.Color;
 import org.bukkit.Location;
 import org.bukkit.Particle;
@@ -77,7 +79,7 @@ public class AdrenalineSurge implements Ability {
         double missing = Math.max(0.0, maxEnergy - energyManager.getEnergy(player));
 
         if (missing < 1.0) {
-            player.sendMessage("§cYour energy is already full!");
+            player.sendMessage(MessageUtils.arenaPrefix() + "§cYour energy is already full!");
             return false;
         }
 

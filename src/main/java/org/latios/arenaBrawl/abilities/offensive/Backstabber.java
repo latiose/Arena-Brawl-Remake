@@ -86,7 +86,7 @@ public class Backstabber implements Ability {
         Player target = AbilityTargeting.findEnemyAlongRay(player, teamManager, maxRange);
 
         if (target == null) {
-            player.sendMessage(MessageUtils.noValidPlayer());
+            player.sendMessage(MessageUtils.arenaPrefix() + MessageUtils.noValidPlayer());
             return false;
         }
 

@@ -1,5 +1,7 @@
 package org.latios.arenaBrawl.abilities.utility;
 
+import org.latios.arenaBrawl.general.MessageUtils;
+
 import me.libraryaddict.disguise.DisguiseAPI;
 import me.libraryaddict.disguise.disguisetypes.DisguiseType;
 import me.libraryaddict.disguise.disguisetypes.MobDisguise;
@@ -74,7 +76,7 @@ public class BullCharge implements Ability {
 
 
         player.getWorld().playSound(player.getLocation(), Sound.ENTITY_COW_AMBIENT, 10.0f, 0.7f);
-        player.sendMessage("§eMoooove out of the way!");
+        player.sendMessage(MessageUtils.arenaPrefix() + "§eMoooove out of the way!");
         new BullChargeTask(player, direction, demolitionService, movementLockManager)
                 .runTaskTimer(plugin, 0L, 1L);
 

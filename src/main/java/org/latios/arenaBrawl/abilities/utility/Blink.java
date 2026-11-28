@@ -61,7 +61,7 @@ public class Blink implements Ability {
         Location origin = player.getLocation();
         Vector direction = player.getEyeLocation().getDirection();
         if (direction.lengthSquared() < 0.0001) {
-            player.sendMessage(MessageUtils.noValidBlock());
+            player.sendMessage(MessageUtils.arenaPrefix() + MessageUtils.noValidBlock());
             return false;
         }
         direction.normalize();
@@ -78,7 +78,7 @@ public class Blink implements Ability {
         }
 
         if (origin.distanceSquared(lastSafe) < 1.0) {
-            player.sendMessage(MessageUtils.noValidBlock());
+            player.sendMessage(MessageUtils.arenaPrefix() + MessageUtils.noValidBlock());
             return false;
         }
 

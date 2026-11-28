@@ -77,7 +77,7 @@ public class SoulLink implements Ability {
         }
 
         if (enemies.size() < 2) {
-            player.sendMessage(MessageUtils.noValidPlayer());
+            player.sendMessage(MessageUtils.arenaPrefix() + MessageUtils.noValidPlayer());
             return false;
         }
 
@@ -95,11 +95,9 @@ public class SoulLink implements Ability {
                 Particle.SOUL, second.getLocation().add(0, 1, 0), 25, 0.5, 0.7, 0.5, 0.02
         );
 
-        player.sendMessage(MessageUtils.positive() + "§3You linked §c" + first.getName()
-                + " §3and §c" + second.getName() + "§3!");
-        first.sendMessage(MessageUtils.negative() + "§3Your soul is linked to §c"
+        first.sendMessage(MessageUtils.arenaPrefix() + MessageUtils.negative() + "§3Your soul is linked to §c"
                 + second.getName() + "§3!");
-        second.sendMessage(MessageUtils.negative() + "§3Your soul is linked to §c"
+        second.sendMessage(MessageUtils.arenaPrefix() + MessageUtils.negative() + "§3Your soul is linked to §c"
                 + first.getName() + "§3!");
 
         return true;

@@ -20,6 +20,7 @@ import org.joml.AxisAngle4f;
 import org.joml.Vector3f;
 import org.latios.arenaBrawl.ArenaBrawlPlugin;
 import org.latios.arenaBrawl.general.EntityCleanupUtils;
+import org.latios.arenaBrawl.general.MessageUtils;
 
 import java.util.*;
 
@@ -227,7 +228,8 @@ public class PowerupManager {
     private void sendSpawnMessage(PowerupType type, World world) {
         for (Player player : world.getPlayers()) {
             PowerupType visual = getVisualType(type, player);
-            Component spawnMessage = Component.text("The ", NamedTextColor.YELLOW)
+            Component spawnMessage = MessageUtils.arenaPrefixComponent()
+                    .append(Component.text("The ", NamedTextColor.YELLOW))
                     .append(Component.text(visual.getDisplayName(), visual.getColor(), TextDecoration.BOLD))
                     .append(Component.text(" has spawned!", NamedTextColor.YELLOW));
             player.sendMessage(spawnMessage);

@@ -72,7 +72,7 @@ public class TimeStop implements Ability {
         }
 
         if (victims.isEmpty()) {
-            player.sendMessage(MessageUtils.noValidPlayer());
+            player.sendMessage(MessageUtils.arenaPrefix() + MessageUtils.noValidPlayer());
             return false;
         }
 
@@ -92,8 +92,7 @@ public class TimeStop implements Ability {
         player.getWorld().playSound(player.getLocation(), Sound.ENTITY_ELDER_GUARDIAN_CURSE, 10.0f, 0.6f);
         player.getWorld().playSound(player.getLocation(), Sound.BLOCK_BEACON_DEACTIVATE, 10.0f, 0.7f);
 
-        player.sendMessage("§bYou shattered time! §7" + victims.size()
-                + (victims.size() == 1 ? " enemy is" : " enemies are") + " frozen in place.");
+
         return true;
     }
 

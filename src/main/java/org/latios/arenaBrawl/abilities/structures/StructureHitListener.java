@@ -1,5 +1,7 @@
 package org.latios.arenaBrawl.abilities.structures;
 
+import org.latios.arenaBrawl.general.MessageUtils;
+
 import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -60,11 +62,11 @@ public class StructureHitListener implements Listener {
         boolean destroyed = destructible.registerHit(attacker);
 
         if (destroyed) {
-            attacker.sendMessage("§e" + destructible.getStructureName() + " destroyed!");
+            attacker.sendMessage(MessageUtils.arenaPrefix() + "§e" + destructible.getStructureName() + " destroyed!");
             structureManager.remove(structure);
         } else if (canHit) {
             int healthPercent = destructible.getHealthPercentage();
-            attacker.sendMessage(String.format("§e%s health: §6%d%%",
+            attacker.sendMessage(MessageUtils.arenaPrefix() + String.format("§e%s health: §6%d%%",
                     destructible.getStructureName(), healthPercent));
         }
     }

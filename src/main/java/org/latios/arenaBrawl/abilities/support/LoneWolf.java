@@ -118,7 +118,7 @@ public class LoneWolf implements Ability {
 
                 if (elapsedTicks >= ALLY_GRACE_TICKS && hasNearbyAlly(player)) {
                     damageBuffManager.removeBuff(player, BUFF_TITLE);
-                    player.sendMessage(MessageUtils.negative() + "§3Your Lone Wolf ended because an ally came too close.");
+                    player.sendMessage(MessageUtils.arenaPrefix() + "§3Your Lone Wolf ended because an ally came too close.");
                     player.getWorld().playSound(player.getLocation(), Sound.BLOCK_BEACON_DEACTIVATE, 0.8f, 1.0f);
                     cancel();
                     return;

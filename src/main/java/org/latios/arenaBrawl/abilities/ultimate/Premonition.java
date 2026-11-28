@@ -104,7 +104,7 @@ public class Premonition implements Ability {
                     PENDING.remove(player.getUniqueId());
                     if (amountToLose > 0) {
                         healthManager.damage(player, amountToLose, null); //true dmg
-                        player.sendMessage(MessageUtils.negative() + String.format(
+                        player.sendMessage(MessageUtils.arenaPrefix()+ String.format(
                                 "§3Your premonition hurt you for §c%d§3 health!",
                                 (int) Math.round(amountToLose)));
                     }

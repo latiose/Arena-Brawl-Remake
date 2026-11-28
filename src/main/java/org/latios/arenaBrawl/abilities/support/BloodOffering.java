@@ -103,7 +103,7 @@ public class BloodOffering implements Ability {
         if (result != null && result.getHitEntity() instanceof Player ally) {
             return ally;
         }
-        caster.sendMessage(MessageUtils.noValidPlayer());
+        caster.sendMessage(MessageUtils.arenaPrefix() + MessageUtils.noValidPlayer());
         return null;
     }
 

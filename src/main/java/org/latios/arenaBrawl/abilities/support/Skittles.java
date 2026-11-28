@@ -1,5 +1,7 @@
 package org.latios.arenaBrawl.abilities.support;
 
+import org.latios.arenaBrawl.general.MessageUtils;
+
 import org.bukkit.Particle;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
@@ -114,7 +116,7 @@ public class Skittles implements Ability {
         applyEffect(player, color);
         playEatFeedback(player, color);
 
-        player.sendMessage("§3You ate a " + colorCode(color) + color.getDisplayName() + " §3Skittle!");
+        player.sendMessage(MessageUtils.arenaPrefix() + "§3You ate a " + colorCode(color) + color.getDisplayName() + " §3Skittle!");
         return true;
     }
 

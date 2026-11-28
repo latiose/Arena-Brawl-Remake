@@ -140,7 +140,7 @@ public class Thornheart implements Ability {
         player.getWorld().spawnParticle(Particle.CRIT, player.getLocation().add(0, 1.0, 0),
                 15, 0.4, 0.6, 0.4, 0.1);
 
-        player.sendMessage(MessageUtils.positive() + "§3Thornheart is active!");
+        player.sendMessage(MessageUtils.arenaPrefix() + MessageUtils.positive() + "§3Thornheart is active!");
 
         long maxTicks = durationMs / 50L;
 

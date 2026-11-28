@@ -63,7 +63,7 @@ public class Safeguard implements Ability {
         Player ally = AbilityTargeting.findAllyAlongRay(player, teamManager, maxRange);
 
         if (ally == null) {
-            player.sendMessage(MessageUtils.noValidPlayer());
+            player.sendMessage(MessageUtils.arenaPrefix() + MessageUtils.noValidPlayer());
             return false;
         }
 

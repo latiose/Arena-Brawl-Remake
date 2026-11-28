@@ -1,5 +1,7 @@
 package org.latios.arenaBrawl.abilities.offensive;
 
+import org.latios.arenaBrawl.general.MessageUtils;
+
 import org.bukkit.*;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitRunnable;
@@ -88,7 +90,7 @@ public class SoulCannon implements Ability {
     public boolean activate(Player player) {
         double available = energyManager.getEnergy(player);
         if (available < minEnergy) {
-            player.sendMessage("§cYou need at least " + (int) minEnergy + " energy.");
+            player.sendMessage(MessageUtils.arenaPrefix() + "§cYou need at least " + (int) minEnergy + " energy.");
             return false;
         }
 

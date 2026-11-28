@@ -68,7 +68,7 @@ public class SeismicShard implements Ability {
     public boolean activate(Player player) {
         Player target = AbilityTargeting.findEnemyAlongRay(player, teamManager, maxRange);
         if (target == null) {
-            player.sendMessage(MessageUtils.noValidPlayer());
+            player.sendMessage(MessageUtils.arenaPrefix() + MessageUtils.noValidPlayer());
             return false;
         }
 

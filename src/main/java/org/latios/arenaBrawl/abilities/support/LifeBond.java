@@ -73,7 +73,7 @@ public class LifeBond implements Ability {
         Player targetAlly = AbilityTargeting.findAllyAlongRay(player, teamManager, range);
 
         if (targetAlly == null) {
-            player.sendMessage(MessageUtils.noValidPlayer());
+            player.sendMessage(MessageUtils.arenaPrefix() + MessageUtils.noValidPlayer());
             return false;
         }
 

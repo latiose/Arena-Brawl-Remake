@@ -84,7 +84,7 @@ public class NanoBoost implements Ability {
         Player target = AbilityTargeting.findAllyAlongRay(player, teamManager, maxRange);
 
         if (target == null) {
-            player.sendMessage(MessageUtils.noValidPlayer());
+            player.sendMessage(MessageUtils.arenaPrefix() + MessageUtils.noValidPlayer());
             return false;
         }
 
@@ -95,8 +95,7 @@ public class NanoBoost implements Ability {
         target.getWorld().spawnParticle(Particle.END_ROD, target.getLocation().add(0, 1, 0), 40, 0.4, 0.8, 0.4);
         player.getWorld().playSound(player.getLocation(), Sound.ENTITY_PLAYER_LEVELUP, 10.0f, 1.3f);
 
-        target.sendMessage("§eYou're powered up! Get in there!");
-        player.sendMessage("§eYou nano boosted §e" + target.getName() + "§e!");
+        target.sendMessage(MessageUtils.arenaPrefix() + "§eYou're powered up! Get in there!");
 
         startAmbientParticles(target);
 

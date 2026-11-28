@@ -59,13 +59,13 @@ public class ArcaneSiphon implements Ability {
     public boolean activate(Player player) {
         Player target = AbilityTargeting.findEnemyAlongRay(player, teamManager, maxRange);
         if (target == null) {
-            player.sendMessage(MessageUtils.noValidPlayer());
+            player.sendMessage(MessageUtils.arenaPrefix() + MessageUtils.noValidPlayer());
             return false;
         }
 
         double drained = Math.min(maxDrain, energyManager.getEnergy(target));
         if (drained > 0) {
-            player.sendMessage(MessageUtils.noValidPlayer());
+            player.sendMessage(MessageUtils.arenaPrefix() + MessageUtils.noValidPlayer());
             energyManager.removeEnergy(target, drained);
         }
 

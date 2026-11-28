@@ -8,6 +8,7 @@ import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.Plugin;
 import org.bukkit.scheduler.BukkitRunnable;
+import org.latios.arenaBrawl.general.MessageUtils;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextDecoration;
@@ -119,7 +120,7 @@ public class ReflectDamage implements Ability, ReflectStance {
                         Component expireMessage = Component.text("Your ", NamedTextColor.YELLOW)
                                 .append(Component.text("REFLECT DAMAGE", NamedTextColor.LIGHT_PURPLE, TextDecoration.BOLD))
                                 .append(Component.text(" has expired!", NamedTextColor.YELLOW));
-                        player.sendMessage(expireMessage);
+                        player.sendMessage(MessageUtils.arenaPrefixComponent().append(expireMessage));
                     }
                     cancel();
                     return;

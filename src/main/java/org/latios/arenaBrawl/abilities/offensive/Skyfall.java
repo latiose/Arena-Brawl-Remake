@@ -81,7 +81,7 @@ public class Skyfall implements Ability {
         }
 
         if (targets.isEmpty()) {
-            player.sendMessage(MessageUtils.noValidPlayer());
+            player.sendMessage(MessageUtils.arenaPrefix() + MessageUtils.noValidPlayer());
             return false;
         }
 

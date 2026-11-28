@@ -78,7 +78,7 @@ public class MyriadTruths implements Ability {
             if (!teamManager.isEnemy(player, target)) continue;
 
             damageVulnerabilityManager.applyVulnerability(target, damageBonus, durationSeconds * 1000L, getName());
-            target.sendMessage(MessageUtils.negative() + String.format(
+            target.sendMessage(MessageUtils.arenaPrefix() + MessageUtils.negative() + String.format(
                     "§3%s §3unleashed §5Myriad Truths§3! You receive %d%% extra damage!",
                     player.getName(), (int) (damageBonus * 100)));
             affectedEnemies.add(target);
@@ -98,10 +98,6 @@ public class MyriadTruths implements Ability {
             }.runTaskTimer(plugin, 0L, 4L);
         }
 
-        if (!affectedEnemies.isEmpty()) {
-            player.sendMessage(MessageUtils.positive() + String.format(
-                    "§3Afflicted §3%d enemy(ies) §3with §5Myriad Truths§3!", affectedEnemies.size()));
-        }
 
         return true;
     }

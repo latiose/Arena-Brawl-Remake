@@ -339,9 +339,9 @@ public class CombatService {
         int maxCharges = type.getChargeCount();
         if (remainingCharges > 0) {
             int healthPercent = (int) Math.round(((double) remainingCharges / maxCharges) * 100.0);
-            victim.sendMessage(String.format("§e%s Health: §a%d%%", type.getDisplayName(), healthPercent));
+            victim.sendMessage(MessageUtils.arenaPrefix() + String.format("§e%s Health: §a%d%%", type.getDisplayName(), healthPercent));
         } else {
-            victim.sendMessage(String.format("§eYour %s was destroyed.", type.getDisplayName()));
+            victim.sendMessage(MessageUtils.arenaPrefix() + String.format("§eYour %s was destroyed.", type.getDisplayName()));
         }
 
         if (type.getHealPerCharge() > 0) {
@@ -354,7 +354,7 @@ public class CombatService {
 
         if (type.isRandom()) {
             org.latios.arenaBrawl.general.GamblerEffects.Entry result = org.latios.arenaBrawl.general.GamblerEffects.roll();
-            victim.sendMessage("§6" + type.getDisplayName() + " rolled: §e" + result.name());
+            victim.sendMessage(MessageUtils.arenaPrefix() + "§6" + type.getDisplayName() + " rolled: §e" + result.name());
             result.effect().apply(this, attacker, victim, reflected);
         }
 

@@ -49,7 +49,7 @@ public class GroundSlam implements Ability {
             }
         }
         if (!hitSomeone) {
-            player.sendMessage(MessageUtils.noValidPlayer());
+            player.sendMessage(MessageUtils.arenaPrefix() + MessageUtils.noValidPlayer());
         }
         return hitSomeone;
     }

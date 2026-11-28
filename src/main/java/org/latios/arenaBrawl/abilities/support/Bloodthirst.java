@@ -84,7 +84,7 @@ public class Bloodthirst implements Ability {
                 }
                 if (System.currentTimeMillis() >= active.endMs()) {
                     ACTIVE.remove(id);
-                    player.sendMessage(MessageUtils.negative() + "§3Your Bloodthirst has ended.");
+                    player.sendMessage(MessageUtils.arenaPrefix()+ "§3Your Bloodthirst has ended.");
                     cancel();
                     return;
                 }

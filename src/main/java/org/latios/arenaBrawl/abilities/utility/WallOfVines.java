@@ -63,7 +63,7 @@ public class WallOfVines implements Ability {
         Block targetBlock = player.getTargetBlockExact(5);
 
         if (targetBlock == null || !targetBlock.getType().isSolid()) {
-            player.sendMessage(MessageUtils.noValidBlock());
+            player.sendMessage(MessageUtils.arenaPrefix() + MessageUtils.noValidBlock());
             return false;
         }
 
@@ -72,7 +72,7 @@ public class WallOfVines implements Ability {
         BlockFace facing = WallOfVinesStructure.getPlayerFacing(player);
 
         if (!StructureUtils.isSpaceClearForBlueprint(placementLocation, facing, blueprint)) {
-            player.sendMessage(MessageUtils.noValidBlock());
+            player.sendMessage(MessageUtils.arenaPrefix() + MessageUtils.noValidBlock());
             return false;
         }
 

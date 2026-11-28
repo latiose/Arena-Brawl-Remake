@@ -1,5 +1,7 @@
 package org.latios.arenaBrawl.abilities.utility;
 
+import org.latios.arenaBrawl.general.MessageUtils;
+
 import org.bukkit.Location;
 import org.bukkit.Particle;
 import org.bukkit.Sound;
@@ -88,7 +90,7 @@ public class Grit implements Ability, MeleeHitEffect {
         shieldManager.getReductionByTitle(player, SHIELD_TITLE);
 
         int percent = (int) Math.round(newReduction * 100);
-        player.sendMessage("§3Grit: §a" + percent + "% §3damage reduction.");
+        player.sendMessage(MessageUtils.arenaPrefix() + "§3Grit: §a" + percent + "% §3damage reduction.");
 
         player.getWorld().playSound(player.getLocation(), Sound.ENTITY_PLAYER_ATTACK_SWEEP, 2.5f, 1.4f);
         player.getWorld().playSound(player.getLocation(), Sound.ITEM_ARMOR_EQUIP_IRON, 2.5f, 0.8f);

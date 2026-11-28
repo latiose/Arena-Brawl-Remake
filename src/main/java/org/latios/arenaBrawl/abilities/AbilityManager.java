@@ -5,6 +5,7 @@ import org.bukkit.entity.Player;
 import org.latios.arenaBrawl.abilities.cost.CooldownCost;
 import org.latios.arenaBrawl.abilities.cost.EnergyCost;
 import org.latios.arenaBrawl.abilities.cost.UltimateCost;
+import org.latios.arenaBrawl.general.MessageUtils;
 
 import java.util.EnumMap;
 import java.util.HashMap;
@@ -37,7 +38,7 @@ public class AbilityManager {
         if (last != null && nowMs - last < FAIL_MESSAGE_COOLDOWN_MS) return;
 
         lastFailMessage.put(player.getUniqueId(), nowMs);
-        player.sendMessage(message);
+        player.sendMessage(MessageUtils.arenaPrefix() + message);
     }
 
     public boolean tryActivate(Player player, AbilitySlot slot) {

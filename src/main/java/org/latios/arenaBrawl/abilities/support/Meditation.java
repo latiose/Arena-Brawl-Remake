@@ -122,7 +122,7 @@ public class Meditation implements Ability {
 
         task.cancel();
         if (message != null && player.isOnline()) {
-            player.sendMessage(message);
+            player.sendMessage(MessageUtils.arenaPrefix() + message);
             player.getWorld().playSound(player.getLocation(), Sound.BLOCK_BEACON_DEACTIVATE, 0.8f, 1.2f);
         }
         else if(player.isOnline()){

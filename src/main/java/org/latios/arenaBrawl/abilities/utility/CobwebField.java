@@ -78,7 +78,7 @@ public class CobwebField implements Ability {
         Block targetBlock = player.getTargetBlockExact((int) maxRange);
 
         if (targetBlock == null) {
-            player.sendMessage(MessageUtils.noValidBlock());
+            player.sendMessage(MessageUtils.arenaPrefix() + MessageUtils.noValidBlock());
             return false;
         }
 
@@ -93,7 +93,7 @@ public class CobwebField implements Ability {
 
         if (structure.getPlacedBlocks().isEmpty()) {
             structure.remove();
-            player.sendMessage(MessageUtils.noValidBlock());
+            player.sendMessage(MessageUtils.arenaPrefix() + MessageUtils.noValidBlock());
             return false;
         }
 

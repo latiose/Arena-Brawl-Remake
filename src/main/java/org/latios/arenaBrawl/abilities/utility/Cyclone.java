@@ -91,7 +91,7 @@ public class Cyclone implements Ability {
         Player target = AbilityTargeting.findTargetAlongRay(player, range);
 
         if (target == null) {
-            player.sendMessage(MessageUtils.noValidPlayer());
+            player.sendMessage(MessageUtils.arenaPrefix() + MessageUtils.noValidPlayer());
             return false;
         }
 
@@ -114,11 +114,6 @@ public class Cyclone implements Ability {
         target.getWorld().playSound(target.getLocation(), Sound.BLOCK_PORTAL_AMBIENT, 10.0f, 1.6f);
         target.getWorld().spawnParticle(Particle.PORTAL, target.getLocation().add(0, 1, 0), 40, 0.4, 0.8, 0.4, 0.4);
 
-        if (enemy) {
-            target.sendMessage("§cYou are trapped in a §bCyclone§c!");
-        } else {
-            target.sendMessage("§bA Cyclone§3 shields you from all harm!");
-        }
 
         new BukkitRunnable() {
             int ticksElapsed = 0;

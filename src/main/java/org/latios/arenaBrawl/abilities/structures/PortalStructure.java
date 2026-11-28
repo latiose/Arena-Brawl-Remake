@@ -1,5 +1,7 @@
 package org.latios.arenaBrawl.abilities.structures;
 
+import org.latios.arenaBrawl.general.MessageUtils;
+
 import org.bukkit.GameMode;
 import org.bukkit.Location;
 import org.bukkit.Particle;
@@ -89,7 +91,7 @@ public class PortalStructure extends PlacedStructure {
                     // Still recharging: require the player to step out and back in.
                     lastInside.put(uuid, current);
                     long secondsLeft = Math.max(1L, (readyAt - now + 999L) / 1000L);
-                    player.sendMessage("§5Portal§7 recharging: §e" + secondsLeft + "s");
+                    player.sendMessage(MessageUtils.arenaPrefix() + "§5Portal§7 recharging: §e" + secondsLeft + "s");
                     continue;
                 }
 

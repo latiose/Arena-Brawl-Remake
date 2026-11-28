@@ -5,6 +5,7 @@ import org.bukkit.Location;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import org.latios.arenaBrawl.abilities.*;
+import org.latios.arenaBrawl.general.MessageUtils;
 import org.latios.arenaBrawl.abilities.cost.EnergyModifierManager;
 import org.latios.arenaBrawl.abilities.offensive.KingsGuardEntityManager;
 import org.latios.arenaBrawl.abilities.offensive.SkeletonEntityManager;
@@ -246,12 +247,12 @@ public class ArenaManager {
                 if (randomRoll) {
                     Ability rolled = abilityRegistry.get(abilityId);
                     String displayName = (rolled != null) ? rolled.getName() : abilityId;
-                    player.sendMessage("§e✦ Random " + slot.name() + ": " + slot.getChatColor() + displayName);
+                    player.sendMessage(MessageUtils.arenaPrefix() + "§e✦ Random " + slot.name() + ": " + slot.getChatColor() + displayName);
                 }
             }
 
             if (randomRune) {
-                player.sendMessage("§e✦ Random Rune: " + rolledRune.getChatColor() + rolledRune.getDisplayName());
+                player.sendMessage(MessageUtils.arenaPrefix() + "§e✦ Random Rune: " + rolledRune.getChatColor() + rolledRune.getDisplayName());
             }
 
             AbilityKit.giveDefaultKit(player, abilityManager, swordSelectionManager);

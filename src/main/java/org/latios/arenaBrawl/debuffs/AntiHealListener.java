@@ -33,7 +33,7 @@ public class AntiHealListener implements DebuffListener, Listener {
 
         healthManager.removeHealReduction(victim, strength, durationMillis);
         if (victim.isOnline() && !victim.isDead()) {
-            victim.sendMessage(MessageUtils.positive() + "§3Anti healing has worn off!");
+            victim.sendMessage(MessageUtils.arenaPrefix()+ "§3Anti healing has worn off!");
         }
     }
 

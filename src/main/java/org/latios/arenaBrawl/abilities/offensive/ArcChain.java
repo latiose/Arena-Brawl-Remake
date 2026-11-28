@@ -81,7 +81,7 @@ public class ArcChain implements Ability {
         Player first = AbilityTargeting.findEnemyAlongRay(player, teamManager, maxRange);
 
         if (first == null) {
-            player.sendMessage(MessageUtils.noValidPlayer());
+            player.sendMessage(MessageUtils.arenaPrefix() + MessageUtils.noValidPlayer());
             return false;
         }
 

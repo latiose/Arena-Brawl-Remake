@@ -99,13 +99,13 @@ public class Portal implements Ability {
         );
 
         if (result == null || result.getHitBlock() == null) {
-            player.sendMessage(MessageUtils.noValidBlock());
+            player.sendMessage(MessageUtils.arenaPrefix() + MessageUtils.noValidBlock());
             return false;
         }
 
         BlockFace face = result.getHitBlockFace();
         if (face == null || face.getModY() <= 0) {
-            player.sendMessage(MessageUtils.noValidBlock());
+            player.sendMessage(MessageUtils.arenaPrefix() + MessageUtils.noValidBlock());
             return false;
         }
 
@@ -113,7 +113,7 @@ public class Portal implements Ability {
         Block standingSpace = ground.getRelative(BlockFace.UP);
 
         if (!standingSpace.isPassable() || !standingSpace.getRelative(BlockFace.UP).isPassable()) {
-            player.sendMessage(MessageUtils.noValidBlock());
+            player.sendMessage(MessageUtils.arenaPrefix() + MessageUtils.noValidBlock());
             return false;
         }
 
@@ -122,7 +122,7 @@ public class Portal implements Ability {
 
         if (portalA.getWorld() == null || !portalA.getWorld().equals(portalB.getWorld())
                 || portalA.distanceSquared(portalB) < 9.0) {
-            player.sendMessage(MessageUtils.noValidBlock());
+            player.sendMessage(MessageUtils.arenaPrefix() + MessageUtils.noValidBlock());
             return false;
         }
 

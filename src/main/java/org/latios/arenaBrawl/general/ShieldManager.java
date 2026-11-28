@@ -81,7 +81,7 @@ public class ShieldManager {
                         Component expireMessage = Component.text("Your ", NamedTextColor.YELLOW)
                                 .append(Component.text(expired.title().toUpperCase(), NamedTextColor.AQUA, TextDecoration.BOLD))
                                 .append(Component.text(" has expired!", NamedTextColor.YELLOW));
-                        player.sendMessage(expireMessage);
+                        player.sendMessage(MessageUtils.arenaPrefixComponent().append(expireMessage));
                     }
                 }
             }

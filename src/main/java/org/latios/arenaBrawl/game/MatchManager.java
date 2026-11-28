@@ -7,6 +7,7 @@ import org.bukkit.plugin.Plugin;
 import org.bukkit.potion.PotionEffectType;
 import org.bukkit.scheduler.BukkitTask;
 import org.latios.arenaBrawl.abilities.AbilityManager;
+import org.latios.arenaBrawl.general.MessageUtils;
 
 import org.latios.arenaBrawl.abilities.CooldownManager;
 import org.latios.arenaBrawl.abilities.cost.EnergyModifierManager;
@@ -179,14 +180,14 @@ public class MatchManager {
 
         if (hasKiller) {
             if (killer.isOnline()) {
-                killer.sendMessage(String.format("§3You killed §c%s§3!", player.getName()));
+                killer.sendMessage(MessageUtils.arenaPrefix() + String.format("§3You killed §c%s§3!", player.getName()));
             }
         }
 
         if (hasKiller) {
-            player.sendMessage(String.format("§3You were killed by §c%s§3!", killer.getName()));
+            player.sendMessage(MessageUtils.arenaPrefix() + String.format("§3You were killed by §c%s§3!", killer.getName()));
         } else {
-            player.sendMessage("§3You were killed!");
+            player.sendMessage(MessageUtils.arenaPrefix() + "§3You were killed!");
         }
 
         for (Player viewer : match.getAllPlayers()) {
@@ -199,9 +200,9 @@ public class MatchManager {
             if (hasKiller) {
                 String killerColor = teamManager.isAlly(viewer, killer) ? "§a" : "§c";
                 String killerName = killerColor + killer.getName();
-                viewer.sendMessage(String.format("%s §3was killed by %s§3!", victimName, killerName));
+                viewer.sendMessage(MessageUtils.arenaPrefix() + String.format("%s §3was killed by %s§3!", victimName, killerName));
             } else {
-                viewer.sendMessage(String.format("%s §3was killed!", victimName));
+                viewer.sendMessage(MessageUtils.arenaPrefix() + String.format("%s §3was killed!", victimName));
             }
         }
 

@@ -1,5 +1,7 @@
 package org.latios.arenaBrawl.abilities.offensive;
 
+import org.latios.arenaBrawl.general.MessageUtils;
+
 import org.bukkit.Particle;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
@@ -51,7 +53,7 @@ public class Necromancy implements Ability {
     @Override
     public boolean activate(Player player) {
        if (!skeletonManager.summonSkeleton(player, null)){
-           player.sendMessage("§eYou cannot summon any more skeletons");
+           player.sendMessage(MessageUtils.arenaPrefix() + "§eYou cannot summon any more skeletons");
            return false;
        }
         player.getWorld().playSound(player.getLocation(), Sound.ENTITY_SKELETON_AMBIENT, 1.0f, 0.8f);

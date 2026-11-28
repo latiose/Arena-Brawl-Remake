@@ -80,7 +80,7 @@ public class CaretakerShrine implements Ability {
     public boolean activate(Player player) {
         Location center = resolveCenter(player);
         if (center == null) {
-            player.sendMessage(MessageUtils.noValidBlock());
+            player.sendMessage(MessageUtils.arenaPrefix() + MessageUtils.noValidBlock());
             return false;
         }
         long placedAt = System.currentTimeMillis();

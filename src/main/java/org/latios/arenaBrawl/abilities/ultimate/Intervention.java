@@ -120,7 +120,7 @@ public class Intervention implements Ability {
         Player target = AbilityTargeting.findAllyAlongRay(player, teamManager, maxRange);
 
         if (target == null) {
-            player.sendMessage(MessageUtils.noValidPlayer());
+            player.sendMessage(MessageUtils.arenaPrefix() + MessageUtils.noValidPlayer());
             return false;
         }
 
@@ -134,8 +134,7 @@ public class Intervention implements Ability {
         player.getWorld().playSound(player.getLocation(), Sound.BLOCK_BEACON_ACTIVATE, 10.0f, 1.6f);
         target.getWorld().playSound(target.getLocation(), Sound.ITEM_TOTEM_USE, 10.0f, 1.6f);
 
-        player.sendMessage(MessageUtils.positive() + "§3You placed §bIntervention§3 on " + target.getName() + "§3!");
-        target.sendMessage(MessageUtils.positive() + "§3" + player.getName() + " will intervene if you fall!");
+        target.sendMessage(MessageUtils.arenaPrefix()+ "§3" + player.getName() + " will intervene if you fall!");
 
         target.getWorld().spawnParticle(Particle.END_ROD, target.getLocation().add(0, 1, 0), 30, 0.4, 0.8, 0.4, 0.05);
 

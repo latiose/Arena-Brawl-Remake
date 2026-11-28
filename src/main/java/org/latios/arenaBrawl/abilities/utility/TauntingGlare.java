@@ -81,10 +81,10 @@ public class TauntingGlare implements Ability {
                 Player taunted = attacker;
 
                 if (caster != null && caster.isOnline()) {
-                    caster.sendMessage(MessageUtils.negative() + String.format(
+                    caster.sendMessage(MessageUtils.arenaPrefix() + MessageUtils.negative() + String.format(
                             "§3Your Taunting Glare was broken by §c%s§3!", taunted.getName()));
                 }
-                taunted.sendMessage(MessageUtils.positive() + String.format(
+                taunted.sendMessage(MessageUtils.arenaPrefix() + MessageUtils.positive() + String.format(
                         "§3You broke §c%s's §3Taunting Glare!"
                         ,caster.getName()));
             }
@@ -163,7 +163,7 @@ public class TauntingGlare implements Ability {
         Player target = AbilityTargeting.findEnemyAlongRay(player, teamManager, maxRange);
 
         if (target == null) {
-            player.sendMessage(MessageUtils.noValidPlayer());
+            player.sendMessage(MessageUtils.arenaPrefix() + MessageUtils.noValidPlayer());
             return false;
         }
 
@@ -184,7 +184,7 @@ public class TauntingGlare implements Ability {
                 target.getLocation().add(0, 2.2, 0), 10, 0.3, 0.3, 0.3, 0.0);
 
 
-        target.sendMessage(MessageUtils.negative() + String.format(
+        target.sendMessage(MessageUtils.arenaPrefix() + MessageUtils.negative() + String.format(
                 "§c%s §3taunted you with a glare!",
                 player.getName()
         ));

@@ -128,7 +128,7 @@ public class Taunt implements Ability {
         }
 
         if (target == null) {
-            player.sendMessage(MessageUtils.noValidPlayer());
+            player.sendMessage(MessageUtils.arenaPrefix() + MessageUtils.noValidPlayer());
             return false;
         }
 
@@ -146,11 +146,7 @@ public class Taunt implements Ability {
         player.getWorld().playSound(player.getLocation(), Sound.BLOCK_ANVIL_LAND, 10.0f, 0.8f);
         taunted.getWorld().playSound(taunted.getLocation(), Sound.ENTITY_ELDER_GUARDIAN_CURSE, 10.0f, 1.2f);
 
-        player.sendMessage(MessageUtils.positive() + String.format(
-                "§3You taunted §c%s§3 for §e%.1fs§3!",
-                taunted.getName(), durationMs / 1000.0
-        ));
-        taunted.sendMessage(MessageUtils.negative() + String.format(
+        taunted.sendMessage(MessageUtils.arenaPrefix() + MessageUtils.negative() + String.format(
                 "§3You are taunted by §c%s§3!",
                 player.getName()
         ));

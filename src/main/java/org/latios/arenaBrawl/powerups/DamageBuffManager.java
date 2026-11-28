@@ -4,6 +4,7 @@ import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextDecoration;
 import org.bukkit.entity.Player;
+import org.latios.arenaBrawl.general.MessageUtils;
 import org.latios.arenaBrawl.general.StatusBarUtil;
 
 import java.util.ArrayList;
@@ -92,7 +93,7 @@ public class DamageBuffManager {
                 Component expireMessage = Component.text("Your ", NamedTextColor.YELLOW)
                         .append(Component.text(expired.title().toUpperCase(), NamedTextColor.RED, TextDecoration.BOLD))
                         .append(Component.text(" has expired!", NamedTextColor.YELLOW));
-                player.sendMessage(expireMessage);
+                player.sendMessage(MessageUtils.arenaPrefixComponent().append(expireMessage));
             }
         }
 

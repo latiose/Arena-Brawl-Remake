@@ -109,7 +109,6 @@ public class BloodMoon implements Ability {
 
         player.getWorld().playSound(player.getLocation(), Sound.ENTITY_WITHER_SPAWN, 10.0f, 1.6f);
         player.getWorld().playSound(player.getLocation(), Sound.BLOCK_BEACON_ACTIVATE, 10.0f, 0.5f);
-        player.sendMessage(MessageUtils.positive() + "§3The Blood Moon rises!");
 
         new BukkitRunnable() {
             @Override
@@ -121,7 +120,7 @@ public class BloodMoon implements Ability {
                 if (!player.isOnline() || player.isDead() || System.currentTimeMillis() >= active.endMs()) {
                     ACTIVE.remove(id, active);
                     if (player.isOnline()) {
-                        player.sendMessage(MessageUtils.negative() + "§3The Blood Moon fades.");
+                        player.sendMessage(MessageUtils.arenaPrefix()+ "§3The Blood Moon fades.");
                     }
                     cancel();
                     return;

@@ -76,12 +76,10 @@ public class Tether implements Ability {
     public boolean activate(Player player) {
         Player target = findTarget(player);
         if (target == null) {
-            player.sendMessage(MessageUtils.noValidPlayer());
+            player.sendMessage(MessageUtils.arenaPrefix() + MessageUtils.noValidPlayer());
             return false;
         }
 
-        player.sendMessage(MessageUtils.positive() + "§3Tether connected to §c" + target.getName() + "§3!");
-        target.sendMessage(MessageUtils.negative() + "§3You are tethered to §c" + player.getName() + "§3!");
 
         player.getWorld().playSound(player.getLocation(), Sound.BLOCK_CHAIN_PLACE, 1.2f, 1.3f);
         target.getWorld().playSound(target.getLocation(), Sound.BLOCK_CHAIN_PLACE, 1.0f, 0.9f);

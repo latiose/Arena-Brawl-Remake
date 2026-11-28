@@ -80,7 +80,7 @@ public class PhaseWall implements Ability {
         Block targetBlock = player.getTargetBlockExact((int) maxRange);
 
         if (targetBlock == null || !targetBlock.getType().isSolid()) {
-            player.sendMessage(MessageUtils.noValidBlock());
+            player.sendMessage(MessageUtils.arenaPrefix() + MessageUtils.noValidBlock());
             return false;
         }
 
@@ -88,7 +88,7 @@ public class PhaseWall implements Ability {
         StructureBlueprint blueprint = Blueprints.defaultPhaseCage();
 
         if (!StructureUtils.isSpaceClearForCage(placementLocation, blueprint)) {
-            player.sendMessage(MessageUtils.noValidBlock());
+            player.sendMessage(MessageUtils.arenaPrefix() + MessageUtils.noValidBlock());
             return false;
         }
 

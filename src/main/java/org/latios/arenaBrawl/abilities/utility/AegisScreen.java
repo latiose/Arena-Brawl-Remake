@@ -83,7 +83,7 @@ public class AegisScreen implements Ability {
     public boolean activate(Player player) {
         Vector direction = player.getEyeLocation().getDirection().setY(0);
         if (direction.lengthSquared() < 1.0E-6) {
-            player.sendMessage(MessageUtils.noValidBlock());
+            player.sendMessage(MessageUtils.arenaPrefix() + MessageUtils.noValidBlock());
             return false;
         }
         direction.normalize();

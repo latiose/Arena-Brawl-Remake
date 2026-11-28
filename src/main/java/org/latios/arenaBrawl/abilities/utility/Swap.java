@@ -41,7 +41,7 @@ public class Swap implements Ability {
         Player target = AbilityTargeting.findTargetAlongRay(player, maxRange);
 
         if (target == null) {
-            player.sendMessage(MessageUtils.noValidPlayer());
+            player.sendMessage(MessageUtils.arenaPrefix() + MessageUtils.noValidPlayer());
             return false;
         }
 

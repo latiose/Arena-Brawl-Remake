@@ -88,7 +88,7 @@ public class Encore implements Ability {
         Player target = AbilityTargeting.findAllyAlongRay(player, teamManager, maxRange);
 
         if (target == null) {
-            player.sendMessage(MessageUtils.noValidPlayer());
+            player.sendMessage(MessageUtils.arenaPrefix() + MessageUtils.noValidPlayer());
             return false;
         }
 
@@ -104,7 +104,7 @@ public class Encore implements Ability {
 
         drawEncore(target);
 
-        target.sendMessage("§eEncore§e! Your abilities and ultimate have been reset.");
+        target.sendMessage(MessageUtils.arenaPrefix() + "§eEncore§e! Your abilities and ultimate have been reset.");
 
         return true;
     }

@@ -1,5 +1,7 @@
 package org.latios.arenaBrawl.powerups;
 
+import org.latios.arenaBrawl.general.MessageUtils;
+
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Particle;
@@ -94,7 +96,7 @@ public class PowerupTask extends BukkitRunnable {
                     if (!p.isOnline()) continue;
 
                     if (p.equals(picker)) {
-                        p.sendMessage("§eYou activated the " + powerupColor + "§l" + powerupName + " §epowerup!");
+                        p.sendMessage(MessageUtils.arenaPrefix() + "§eYou activated the " + powerupColor + "§l" + powerupName + " §epowerup!");
                         if (type == PowerupType.HEALTH) {
                             p.sendMessage("§a+130 health!");
                         }
@@ -102,7 +104,7 @@ public class PowerupTask extends BukkitRunnable {
                         boolean isViewerRed = match.getRed().contains(p);
                         boolean isTeammate = (isPickerRed == isViewerRed);
                         String color = isTeammate ? "§a" : "§c";
-                        p.sendMessage(color + picker.getName() + " §eactivated the "
+                        p.sendMessage(MessageUtils.arenaPrefix() + color + picker.getName() + " §eactivated the "
                                 + powerupColor + "§l" + powerupName + " §epowerup!");
                     }
                 }

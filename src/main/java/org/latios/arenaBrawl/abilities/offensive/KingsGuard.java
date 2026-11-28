@@ -78,15 +78,13 @@ public class KingsGuard implements Ability {
             int ordered = entityManager.orderCharge(player, target);
 
             if (ordered > 0) {
-                player.sendMessage(MessageUtils.positive() + "§eYour King's Guards charge at §e"
-                        + target.getName() + "§e!");
                 return true;
             }
         }
 
 
         if (!entityManager.summonGuard(player)) {
-            player.sendMessage(MessageUtils.negative() + "§eYou already have §e" + maxGuards
+            player.sendMessage(MessageUtils.arenaPrefix()+ "§eYou already have §e" + maxGuards
                     + "§e King's Guards!");
             return false;
         }

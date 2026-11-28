@@ -1,5 +1,8 @@
 package org.latios.arenaBrawl.abilities.ultimate;
 
+import java.util.HashSet;
+import java.util.Set;
+import java.util.UUID;
 import org.bukkit.Location;
 import org.bukkit.Particle;
 import org.bukkit.Sound;
@@ -88,9 +91,11 @@ public class Sanctuary implements Ability {
         player.getWorld().playSound(player.getLocation(), Sound.BLOCK_BEACON_ACTIVATE, 10.0f, 1.2f);
         player.getWorld().playSound(player.getLocation(), Sound.ITEM_TOTEM_USE, 10.0f, 1.2f);
 
-        // Grant immunity once to the caster and every ally currently inside the dome.
+        // Everyone who currently holds a Sanctuary shield
+        Set<UUID> shielded = new HashSet<>();
+
         shieldManager.applyShield(player, 1.0, durationMs, "Sanctuary");
-        player.sendMessage("§3A Sanctuary protects you!");
+        shielded.add(player.getUniqueId());
 
         for (Entity nearby : center.getWorld().getNearbyEntities(center, radius, radius + 1.0, radius)) {
             if (!(nearby instanceof Player ally)) continue;
@@ -99,7 +104,7 @@ public class Sanctuary implements Ability {
             if (ally.getLocation().distanceSquared(center) > radius * radius) continue;
 
             shieldManager.applyShield(ally, 1.0, durationMs, "Sanctuary");
-            ally.sendMessage("§bSanctuary§3 protects you!");
+            shielded.add(ally.getUniqueId());
         }
 
         long ticks = durationMs / 50L;
@@ -110,6 +115,12 @@ public class Sanctuary implements Ability {
             @Override
             public void run() {
                 if (ticksElapsed >= ticks || !player.isOnline()) {
+                    // Dome is over (or caster left): clean up any remaining shields
+                    for (UUID id : shielded) {
+                        Player p = plugin.getServer().getPlayer(id);
+                        if (p != null) shieldManager.removeByTitle(p, "Sanctuary");
+                    }
+                    shielded.clear();
                     cancel();
                     return;
                 }
@@ -117,6 +128,23 @@ public class Sanctuary implements Ability {
                 center.getWorld().spawnParticle(Particle.END_ROD, center.clone().add(0, 1.0, 0), 6,
                         radius * 0.4, 1.0, radius * 0.4, 0.01);
                 drawDome(center);
+
+                // Strip shields from anyone who walked out of the dome
+                shielded.removeIf(id -> {
+                    Player p = plugin.getServer().getPlayer(id);
+                    if (p == null || !p.isOnline() || p.isDead()) return true;
+
+                    boolean outside = !p.getWorld().equals(center.getWorld())
+                            || p.getLocation().distanceSquared(center) > radius * radius;
+
+                    if (outside) {
+                        shieldManager.removeByTitle(p, "Sanctuary");
+                        p.getWorld().playSound(p.getLocation(), Sound.BLOCK_GLASS_BREAK, 1.0f, 1.0f);
+                        p.getWorld().spawnParticle(Particle.CLOUD, p.getLocation().add(0, 1, 0), 10, 0.3, 0.5, 0.3, 0.02);
+                        return true;
+                    }
+                    return false;
+                });
 
                 for (Entity nearby : center.getWorld().getNearbyEntities(center, radius, radius + 1.0, radius)) {
                     if (!(nearby instanceof Player other)) continue;
