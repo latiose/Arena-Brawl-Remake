@@ -44,6 +44,9 @@ import org.latios.arenaBrawl.queue.QueueManager;
 import org.latios.arenaBrawl.queue.QueueSignListener;
 import org.latios.arenaBrawl.gui.QueueGUI;
 import org.latios.arenaBrawl.gui.QueueGUIListener;
+import org.latios.arenaBrawl.ranks.RankCommand;
+import org.latios.arenaBrawl.ranks.RankListener;
+import org.latios.arenaBrawl.ranks.RankManager;
 import org.latios.arenaBrawl.rating.LeaderboardCommand;
 import org.latios.arenaBrawl.rating.RatingCommand;
 import org.latios.arenaBrawl.rating.RatingManager;
@@ -137,6 +140,7 @@ public final class ArenaBrawlPlugin extends JavaPlugin implements Listener {
     private InfernalGhastEntityManager infernalGhastEntityManager;
     private KingsGuardEntityManager kingsGuardManager;
     private AbilityIconRegistry abilityIconRegistry;
+    private RankManager rankManager;
     @Override
     public void onEnable() {
         instance = this;
@@ -187,6 +191,7 @@ public final class ArenaBrawlPlugin extends JavaPlugin implements Listener {
         this.songOfPowerManager = new SongOfPowerManager();
         this.energyModifierManager = new EnergyModifierManager();
         this.statsManager = new StatsManager(this);
+        this.rankManager = new RankManager(this);
         this.cosmeticEffectManager = new CosmeticEffectManager(this, statsManager, playerHealthManager);
         this.drawVoteManager = new DrawVoteManager();
         this.ratingManager = new RatingManager(this);
@@ -217,7 +222,7 @@ public final class ArenaBrawlPlugin extends JavaPlugin implements Listener {
         this.abilitySelectorGUI = new AbilitySelectorGUI(abilityRegistry, abilitySelectionManager, runeSelectionManager,runeConfigManager,abilityIconRegistry,cosmeticEffectManager,powerupPreferenceManager);
         this.magicChestManager = new MagicChestManager(statsManager, hatRegistry, hatSelectionManager, swordSelectionManager);
         this.magicChestGUI = new MagicChestGUI(keyManager, statsManager,clickModeManager);
-        this.arenaChallengerGUI = new ArenaChallengerGUI(keyManager, statsManager);
+        this.arenaChallengerGUI = new ArenaChallengerGUI(keyManager, statsManager, rankManager);
         this.arenaChallengerManager = new ArenaChallengerManager(this, arenaChallengerGUI);
         this.hefneyNPCManager = new HefneyNPCManager(this, arenaChallengerGUI);
         this.zombieEntityManager = new ZombieEntityManager(teamManager, combatService, abilityConfigManager.get("zombieapocalypse"));
@@ -236,6 +241,7 @@ public final class ArenaBrawlPlugin extends JavaPlugin implements Listener {
         );
         playerHealthManager.setDamageCallback(matchManager::recordDamage);
         playerHealthManager.setHealingCallback(matchManager::recordHealing);
+        this.rankManager.setMatchManager(matchManager);
         this.abilityConfigManager.setMatchManager(matchManager);
         this.runeManager.setMatchManager(matchManager);
         this.orbitShieldManager.setMatchManager(matchManager);
@@ -349,6 +355,7 @@ public final class ArenaBrawlPlugin extends JavaPlugin implements Listener {
         getServer().getPluginManager().registerEvents(
                 new NaturalRegenListener(), this
         );
+        getServer().getPluginManager().registerEvents(new RankListener(rankManager), this);
         getServer().getPluginManager().registerEvents(
                 new ProjectileAoeListener(teamManager, combatService), this
         );
@@ -407,7 +414,7 @@ public final class ArenaBrawlPlugin extends JavaPlugin implements Listener {
         getServer().getPluginManager().registerEvents(arenaChallengerManager, this);
         getServer().getPluginManager().registerEvents(hefneyNPCManager, this);
         getServer().getPluginManager().registerEvents(
-                new ArenaChallengerListener(arenaChallengerGUI, keyManager, statsManager), this
+                new ArenaChallengerListener(arenaChallengerGUI, keyManager, statsManager, rankManager), this
         );
         com.github.retrooper.packetevents.PacketEvents.getAPI().getEventManager()
                 .registerListener(new AttackSoundBlockListener());
@@ -440,6 +447,7 @@ public final class ArenaBrawlPlugin extends JavaPlugin implements Listener {
         new LeaderboardRotationTask(leaderboardSignManager).runTaskTimer(this, 20L * 6, 20L * 2);
         new DamageBuffParticleTask(damageBuffManager, shadowCloakManager).runTaskTimer(this, 0L, 20L);
         new HatAnimationTask(hatSelectionManager).runTaskTimer(this, 0L, 10L);
+        rankManager.startTabUpdater();
 
         Bukkit.getPluginManager().registerEvents(new ItemCleanupListener(this), this);
         OrbitShieldType.loadFromConfig(getConfig());
@@ -462,6 +470,7 @@ public final class ArenaBrawlPlugin extends JavaPlugin implements Listener {
         getCommand("killhefney").setExecutor(new KillHefneyCommand(hefneyNPCManager));
         getCommand("setrating").setExecutor(new SetRatingCommand(ratingManager,lobbyScoreboardManager));
         getCommand("toggleblockbreak").setExecutor(new ToggleBlockBreakCommand());
+        getCommand("rank").setExecutor(new RankCommand(rankManager));
         for (World world : getServer().getWorlds()) {
             world.setGameRule(GameRules.ADVANCE_TIME, false);
             world.setGameRule(GameRules.ADVANCE_WEATHER, false);
@@ -481,6 +490,7 @@ public final class ArenaBrawlPlugin extends JavaPlugin implements Listener {
             cosmeticEffectManager.loadForPlayer(online);
             powerupPreferenceManager.loadForPlayer(online);
         }
+        rankManager.applyToOnlinePlayers();
         structureManager.clearAll();
         getLogger().info("ArenaBrawl on.");
 

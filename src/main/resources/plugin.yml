@@ -52,6 +52,11 @@ commands:
   hub:
     description: Leaves the game
     usage: /hub
+  rank:
+    description: Manages player ranks
+    usage: "/rank <list|info|set|remove> [player] [rank]"
+    aliases: [setrank]
+    permission: arenabrawl.admin.rank
   forcestart:
     description: Force-starts a test match that never affects rating or stats
     usage: "/forcestart [red players] [':' blue players]"
@@ -61,4 +66,7 @@ permissions:
     default: op
   arenabrawl.admin.forcestart:
     description: Allows starting test matches with /forcestart
+    default: op
+  arenabrawl.admin.rank:
+    description: Allows managing player ranks with /rank
     default: op

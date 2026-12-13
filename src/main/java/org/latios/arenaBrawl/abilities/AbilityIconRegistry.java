@@ -174,6 +174,8 @@ public class AbilityIconRegistry {
         icons.put("caretakershrine", Material.GLOW_BERRIES);
         icons.put("safeguard", Material.FEATHER);
         icons.put("laststand", Material.NETHERITE_CHESTPLATE);
+        icons.put("infiniteshield", Material.END_CRYSTAL);
+        icons.put("flowergarden", Material.POPPY);
 
         // --- ULTIMATE ---
         icons.put("shieldwall", Material.SHIELD);
@@ -215,6 +217,15 @@ public class AbilityIconRegistry {
         icons.put("paranoia", Material.SCULK_SHRIEKER);
         icons.put("infernalghast", Material.GHAST_SPAWN_EGG);
         icons.put("caffeineshot", Material.SUGAR);
+
+        // --- NEW ABILITIES ---
+        icons.put("gravemark", Material.WITHER_SKELETON_SKULL);
+        icons.put("lifeline", Material.LEAD);
+        icons.put("wardensoath", Material.SHIELD);
+        icons.put("interdict", Material.SCULK_SENSOR);
+        icons.put("plaguewind", Material.FERMENTED_SPIDER_EYE);
+        icons.put("martyrdom", Material.TOTEM_OF_UNDYING);
+        icons.put("trialbycombat", Material.CROSSBOW);
     }
 
     public Material getIcon(AbilitySlot slot, String id) {

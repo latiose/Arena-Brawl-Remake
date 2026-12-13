@@ -47,6 +47,20 @@ public enum OrbitShieldType {
             5, 0.0, false,
             15_000, Sound.ENTITY_SKELETON_CONVERTED_TO_STRAY, Sound.BLOCK_RESPAWN_ANCHOR_DEPLETE, Particle.ELECTRIC_SPARK,
             2, 0, 20.0, false, false
+    ),
+
+    INFINITE_SHIELD(
+            "infiniteshield", "Infinite Shield", OrbitShieldVisualType.ITEM_DISPLAY, Material.END_CRYSTAL,
+            3, 30.0, false,
+            18_000, Sound.BLOCK_BEACON_AMBIENT, Sound.BLOCK_BEACON_DEACTIVATE, Particle.END_ROD,
+            2, 0, 0, false, false
+    ),
+
+    WARDENS_OATH(
+            "wardensoath", "Warden's Oath", OrbitShieldVisualType.ITEM_DISPLAY, Material.SHIELD,
+            3, 30.0, false,
+            12_000, Sound.ITEM_SHIELD_BLOCK, Sound.ITEM_SHIELD_BREAK, Particle.END_ROD,
+            2, 70.0, 0.0, false, false
     );
 
     private final String configKey;

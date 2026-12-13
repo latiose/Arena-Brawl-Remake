@@ -13,12 +13,14 @@ import org.latios.arenaBrawl.ArenaBrawlPlugin;
 import org.latios.arenaBrawl.abilities.OrbitShieldManager;
 import org.latios.arenaBrawl.abilities.OrbitShieldType;
 import org.latios.arenaBrawl.abilities.ReflectStance;
+import org.latios.arenaBrawl.abilities.offensive.GraveMark;
 import org.latios.arenaBrawl.abilities.support.*;
 import org.latios.arenaBrawl.abilities.ultimate.Berserk;
 import org.latios.arenaBrawl.abilities.ultimate.BloodMoon;
 import org.latios.arenaBrawl.abilities.ultimate.ThunderArmor;
 import org.latios.arenaBrawl.abilities.ultimate.SoulLinkManager;
 import org.latios.arenaBrawl.abilities.ultimate.Treason;
+import org.latios.arenaBrawl.abilities.ultimate.TrialByCombat;
 import org.latios.arenaBrawl.abilities.utility.TauntingGlare;
 import org.latios.arenaBrawl.debuffs.DebuffManager;
 import org.latios.arenaBrawl.debuffs.DebuffType;
@@ -110,6 +112,10 @@ public class CombatService {
 
         double adjustedDamage = rawDamage * multiplier;
 
+        if (attacker != null) {
+            adjustedDamage *= TrialByCombat.getDamageMultiplier(attacker, victim);
+        }
+
         ReflectStance.ReflectState stance = ReflectStance.getActiveState(victim);
         if (stance != null) {
             resolveReflectStance(attacker, victim, adjustedDamage, stance, abilityName, false);
@@ -146,6 +152,9 @@ public class CombatService {
         finalDamage = Treason.redirectDamage(attacker, victim, finalDamage, teamManager, this);
 
         healthManager.damage(victim, finalDamage, attacker);
+        if (attacker != null) {
+            GraveMark.onDamageDealt(attacker, victim, finalDamage, teamManager);
+        }
         applySoulLink(victim, attacker, finalDamage);
         if (melee && attacker != null) {
             Thornheart.onMeleeDamageTaken(victim, attacker, healthManager);
@@ -336,7 +345,9 @@ public class CombatService {
         if (type == null) return;
 
         int remainingCharges = orbitShieldManager.hasActiveShield(victim) ? orbitShieldManager.getCharges(victim) : 0;
-        int maxCharges = type.getChargeCount();
+        int maxCharges = orbitShieldManager.hasActiveShield(victim)
+                ? Math.max(1, orbitShieldManager.getMaxCharges(victim))
+                : type.getChargeCount();
         if (remainingCharges > 0) {
             int healthPercent = (int) Math.round(((double) remainingCharges / maxCharges) * 100.0);
             victim.sendMessage(MessageUtils.arenaPrefix() + String.format("§e%s Health: §a%d%%", type.getDisplayName(), healthPercent));

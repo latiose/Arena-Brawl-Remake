@@ -4,11 +4,11 @@ import org.bukkit.Location;
 import org.bukkit.Particle;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
-import org.bukkit.util.Vector;
 import org.latios.arenaBrawl.abilities.Ability;
 import org.latios.arenaBrawl.abilities.AbilityCost;
 import org.latios.arenaBrawl.abilities.AbilityStat;
 import org.latios.arenaBrawl.abilities.CooldownManager;
+import org.latios.arenaBrawl.abilities.TeleportSafety;
 import org.latios.arenaBrawl.abilities.config.AbilityConfig;
 import org.latios.arenaBrawl.abilities.cost.CooldownCost;
 import org.latios.arenaBrawl.general.MessageUtils;
@@ -17,8 +17,6 @@ import org.latios.arenaBrawl.upgrades.CombatUpgradeManager;
 import java.util.List;
 
 public class Blink implements Ability {
-
-    private static final double STEP_SIZE = 0.25;
 
     private final double maxDistance;
     private final long cooldownMs;
@@ -59,25 +57,12 @@ public class Blink implements Ability {
     @Override
     public boolean activate(Player player) {
         Location origin = player.getLocation();
-        Vector direction = player.getEyeLocation().getDirection();
-        if (direction.lengthSquared() < 0.0001) {
-            player.sendMessage(MessageUtils.arenaPrefix() + MessageUtils.noValidBlock());
-            return false;
-        }
-        direction.normalize();
 
-        Location lastSafe = origin.clone();
-        double traveled = 0;
-        while (traveled < maxDistance) {
-            Location next = lastSafe.clone().add(direction.clone().multiply(STEP_SIZE));
-            if (isBlocked(next) || !isInWorld(next)) {
-                break;
-            }
-            lastSafe = next;
-            traveled += STEP_SIZE;
-        }
-
-        if (origin.distanceSquared(lastSafe) < 1.0) {
+        // Walk forward from the feet, stopping before any block, so it cannot
+        // clip through the floor when looking down. It only lands where there
+        // is solid ground below instead of over the void.
+        Location lastSafe = TeleportSafety.findFeetDestination(player, maxDistance, 1.0);
+        if (lastSafe == null) {
             player.sendMessage(MessageUtils.arenaPrefix() + MessageUtils.noValidBlock());
             return false;
         }
@@ -92,18 +77,5 @@ public class Blink implements Ability {
         player.getWorld().playSound(player.getLocation(), Sound.ENTITY_ENDERMAN_TELEPORT, 10.0f, 1.6f);
 
         return true;
-    }
-
-    private boolean isBlocked(Location destination) {
-        return destination.getBlock().getType().isSolid()
-                || destination.clone().add(0, 1, 0).getBlock().getType().isSolid();
-    }
-
-    private boolean isInWorld(Location location) {
-        if (location.getWorld() == null) {
-            return false;
-        }
-        int y = location.getBlockY();
-        return y >= location.getWorld().getMinHeight() && y < location.getWorld().getMaxHeight() - 1;
     }
 }

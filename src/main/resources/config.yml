@@ -41,6 +41,24 @@ map-instancing:
   # Max simultaneous matches per map. 0 = unlimited.
   max-instances-per-map: 0
 
+ranks:
+  admin:
+    prefix: "[ADMIN]"
+    color: "RED"
+    weight: 1000
+    default-for-ops: true
+    show-in-tab: true
+    permissions:
+      - "arenabrawl.admin.rank"
+  vip:
+    prefix: "[VIP]"
+    color: "AQUA"
+    weight: 100
+    default-for-ops: false
+    show-in-tab: true
+    permissions:
+      - "arenabrawl.vip"
+
 maps:
   Bridge:
     world: "Bridge"
@@ -1195,6 +1213,14 @@ ability-values:
     speed-amplifier: 0
     speed-buff-ms: 600
 
+  gravemark:
+    energy-cost: 65.0
+    damage: 70.0
+    max-range: 20.0
+    brand-duration-ms: 4000
+    stored-percent: 0.35
+    max-stored: 300.0
+
   # --- UTILITY ---
   shadowstep:
     cooldown-ms: 30000
@@ -1453,6 +1479,13 @@ ability-values:
     radius: 4.0
     immobilize-duration-ms: 1500
 
+  lifeline:
+    cooldown-ms: 30000
+    max-range: 20.0
+    duration-ms: 5000
+    speed-amplifier: 0
+    pull-distance: 1.5
+
   # --- SUPPORT ---
   holywater:
     cooldown-ms: 30000
@@ -1489,6 +1522,22 @@ ability-values:
   spongeshield:
     cooldown-ms: 45000
     charges: 3
+
+  infiniteshield:
+    cooldown-ms: 30000
+    charges: 3
+    heal-per-charge: 30.0
+    charge-gain-per-use: 1
+    duration-ms: 18000
+
+  flowergarden:
+    cooldown-ms: 40000
+    heal-per-second: 50.0
+    duration-seconds: 20
+    radius: 3.0
+    rose-count: 8
+    heal-radius: 4.0
+    hits-to-destroy: 16
 
   lifebond:
     range: 25.0
@@ -1760,6 +1809,13 @@ ability-values:
     radius: 8.0
     tick-interval-ms: 1000
 
+  wardensoath:
+    cooldown-ms: 30000
+    charges: 3
+    duration-ms: 6000
+    damage-per-charge: 70.0
+    heal-per-charge: 30.0
+
   # --- ULTIMATE ---
   shieldwall:
     damage-reduction: 0.70
@@ -2029,6 +2085,36 @@ ability-values:
     dash-ticks: 5
     stop-distance: 1.2
     max-range: 256.0
+
+  interdict:
+    charge-time-ms: 60000
+    duration-ms: 8000
+    energy-regen-multiplier: 0.5
+    cooldown-slow-extra: 0.5
+
+  plaguewind:
+    charge-time-ms: 60000
+    damage: 150.0
+    antiheal-duration-ms: 5000
+    antiheal-percent: 100.0
+    slow-duration-ms: 2000
+
+  martyrdom:
+    charge-time-ms: 60000
+    sacrifice-percent: 0.5
+    damage-bonus: 0.80
+    damage-reduction: 0.80
+    buff-duration-ms: 10000
+
+  trialbycombat:
+    charge-time-ms: 60000
+    max-range: 20.0
+    duration-ms: 8000
+    damage-bonus: 0.30
+    heal-block-percent: 100.0
+    win-heal: 600.0
+    lose-heal: 300.0
+    reset-cooldowns: true
 
 rune-values:
   speed:

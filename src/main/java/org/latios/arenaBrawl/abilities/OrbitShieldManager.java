@@ -34,9 +34,15 @@ public class OrbitShieldManager {
         return state != null ? state.charges.size() : 0;
     }
 
+    public int getMaxCharges(Player player) {
+        ShieldState state = activeShields.get(player.getUniqueId());
+        return state != null ? state.maxCharges : 0;
+    }
+
     private static class ShieldState {
         OrbitShieldType type;
         final List<Entity> charges = new ArrayList<>();
+        int maxCharges;
         long startedAt;
         double rotationOffset = 0.0;
         int tickCounter = 0;
@@ -45,13 +51,18 @@ public class OrbitShieldManager {
     private final Map<UUID, ShieldState> activeShields = new HashMap<>();
 
     public void activate(Player player, OrbitShieldType type) {
+        activate(player, type, type.getChargeCount());
+    }
+
+    public void activate(Player player, OrbitShieldType type, int maxCharges) {
         clear(player);
 
         ShieldState state = new ShieldState();
         state.type = type;
+        state.maxCharges = Math.max(1, maxCharges);
         state.startedAt = System.currentTimeMillis();
 
-        for (int i = 0; i < type.getChargeCount(); i++) {
+        for (int i = 0; i < state.maxCharges; i++) {
             state.charges.add(spawnCharge(player, type));
         }
 

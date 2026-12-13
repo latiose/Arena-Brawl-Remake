@@ -22,4 +22,23 @@ public class UsageManager {
     public void resetPlayer(Player player) {
         usedAbilities.remove(player.getUniqueId());
     }
+
+    /**
+     * Clears the used state of a player except for the given ability keys.
+     */
+    public void resetPlayerExcept(Player player, String... excludedKeys) {
+        if (excludedKeys.length == 0) {
+            resetPlayer(player);
+            return;
+        }
+
+        Set<String> used = usedAbilities.get(player.getUniqueId());
+        if (used == null) return;
+
+        Set<String> excluded = Set.of(excludedKeys);
+        used.removeIf(key -> !excluded.contains(key));
+        if (used.isEmpty()) {
+            usedAbilities.remove(player.getUniqueId());
+        }
+    }
 }

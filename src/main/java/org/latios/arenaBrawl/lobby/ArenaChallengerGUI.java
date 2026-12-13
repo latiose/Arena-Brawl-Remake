@@ -13,6 +13,7 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.jspecify.annotations.NonNull;
 import org.latios.arenaBrawl.hats.KeyManager;
+import org.latios.arenaBrawl.ranks.RankManager;
 import org.latios.arenaBrawl.stats.PlayerStats;
 import org.latios.arenaBrawl.stats.StatsManager;
 
@@ -24,6 +25,9 @@ public class ArenaChallengerGUI {
     public static final int SLOT_STREAK_4 = 12;
     public static final int SLOT_STREAK_6 = 14;
     public static final int SLOT_STREAK_10 = 16;
+    public static final int SLOT_VIP = 22;
+
+    public static final String VIP_RANK_ID = "vip";
 
     public record ChallengerHolder() implements InventoryHolder {
         @Override
@@ -37,7 +41,12 @@ public class ArenaChallengerGUI {
         KEYS
     }
 
-    public record TradeOption(int requiredStreak, RewardType reward, int rewardAmount, Material icon) {
+    public record TradeOption(int requiredStreak, RewardType reward, int rewardAmount, Material icon,
+                              boolean requiresVip) {
+
+        public TradeOption(int requiredStreak, RewardType reward, int rewardAmount, Material icon) {
+            this(requiredStreak, reward, rewardAmount, icon, false);
+        }
     }
 
     public static final List<TradeOption> TRADES = List.of(
@@ -47,22 +56,29 @@ public class ArenaChallengerGUI {
             new TradeOption(10, RewardType.KEYS, 10, Material.TRIPWIRE_HOOK)
     );
 
+    /** VIP-only coin reward. It still needs a streak so it cannot be claimed infinitely. */
+    public static final TradeOption VIP_TRADE =
+            new TradeOption(5, RewardType.COINS, 5000, Material.DIAMOND, true);
+
     public static TradeOption getTrade(int slot) {
         return switch (slot) {
             case SLOT_STREAK_2 -> TRADES.get(0);
             case SLOT_STREAK_4 -> TRADES.get(1);
             case SLOT_STREAK_6 -> TRADES.get(2);
             case SLOT_STREAK_10 -> TRADES.get(3);
+            case SLOT_VIP -> VIP_TRADE;
             default -> null;
         };
     }
 
     private final KeyManager keyManager;
     private final StatsManager statsManager;
+    private final RankManager rankManager;
 
-    public ArenaChallengerGUI(KeyManager keyManager, StatsManager statsManager) {
+    public ArenaChallengerGUI(KeyManager keyManager, StatsManager statsManager, RankManager rankManager) {
         this.keyManager = keyManager;
         this.statsManager = statsManager;
+        this.rankManager = rankManager;
     }
 
     public void open(Player player) {
@@ -79,6 +95,8 @@ public class ArenaChallengerGUI {
             inv.setItem(slot, buildTradeItem(trade, player));
             slot += 2;
         }
+
+        inv.setItem(SLOT_VIP, buildTradeItem(VIP_TRADE, player));
     }
 
     private ItemStack buildTradeItem(TradeOption trade, Player player) {
@@ -90,10 +108,27 @@ public class ArenaChallengerGUI {
                 ? "§b" + trade.rewardAmount() + " Keys"
                 : "§6" + trade.rewardAmount() + " Coins";
 
-        meta.displayName(Component.text(trade.requiredStreak() + " Win Streak", NamedTextColor.YELLOW, TextDecoration.BOLD));
+        Component title = trade.requiresVip()
+                ? Component.text("VIP Reward", NamedTextColor.AQUA, TextDecoration.BOLD)
+                        .append(Component.text(" - " + trade.requiredStreak() + " Win Streak",
+                                NamedTextColor.YELLOW, TextDecoration.BOLD))
+                : Component.text(trade.requiredStreak() + " Win Streak",
+                        NamedTextColor.YELLOW, TextDecoration.BOLD);
+        meta.displayName(title);
+
+        boolean hasVip = !trade.requiresVip() || rankManager.hasRank(player, VIP_RANK_ID);
+        boolean hasStreak = stats.winStreak >= trade.requiredStreak();
 
         List<String> lore;
-        if (stats.winStreak >= trade.requiredStreak()) {
+        if (!hasVip) {
+            lore = List.of(
+                    "§7Reward: " + rewardText,
+                    "§7Your streak: §e" + stats.winStreak,
+                    "",
+                    "§cRequires the §bVIP §crank to claim.",
+                    "§8Buy VIP or ask an admin."
+            );
+        } else if (hasStreak) {
             lore = List.of(
                     "§7Reward: " + rewardText,
                     "§7Your streak: §e" + stats.winStreak,

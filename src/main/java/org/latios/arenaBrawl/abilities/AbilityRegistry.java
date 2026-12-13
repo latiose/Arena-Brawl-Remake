@@ -149,6 +149,9 @@ public class AbilityRegistry {
         register(AbilitySlot.OFFENSIVE, "duskbringer",
                 deps -> new Duskbringer(plugin, deps.energyManager(), deps.teamManager(), deps.combatService(),
                         deps.speedBuffManager(), configManager.get("duskbringer")));
+        register(AbilitySlot.OFFENSIVE, "gravemark",
+                deps -> new GraveMark(plugin, deps.energyManager(), deps.teamManager(), deps.combatService(),
+                        deps.playerHealthManager(), configManager.get("gravemark")));
 
         // --- UTILITY ---
         register(AbilitySlot.UTILITY, "shadowstep",
@@ -246,6 +249,9 @@ public class AbilityRegistry {
         register(AbilitySlot.UTILITY, "flashback",
                 deps -> new Flashback(plugin, deps.cooldownManager(), deps.teamManager(),
                         deps.debuffManager(), deps.combatUpgradeManager(), configManager.get("flashback")));
+        register(AbilitySlot.UTILITY, "lifeline",
+                deps -> new Lifeline(plugin, deps.cooldownManager(), deps.teamManager(),
+                        deps.speedBuffManager(), deps.combatUpgradeManager(), configManager.get("lifeline")));
 
 
         // --- SUPPORT ---
@@ -349,6 +355,16 @@ public class AbilityRegistry {
                 deps -> new LastStand(plugin, deps.cooldownManager(), deps.teamManager(),
                         deps.playerHealthManager(), deps.shieldManager(), deps.combatUpgradeManager(),
                         configManager.get("laststand")));
+        register(AbilitySlot.SUPPORT, "infiniteshield",
+                deps -> new InfiniteShield(deps.cooldownManager(), deps.orbitShieldManager(),
+                        deps.combatUpgradeManager(), configManager.get("infiniteshield")));
+        register(AbilitySlot.SUPPORT, "flowergarden",
+                deps -> new FlowerGarden(deps.cooldownManager(), deps.combatUpgradeManager(),
+                        deps.structureManager(), deps.teamManager(), deps.playerHealthManager(),
+                        configManager.get("flowergarden")));
+        register(AbilitySlot.SUPPORT, "wardensoath",
+                deps -> new WardensOath(deps.cooldownManager(), deps.orbitShieldManager(),
+                        deps.combatUpgradeManager(), configManager.get("wardensoath")));
 
         // --- ULTIMATE ---
         register(AbilitySlot.ULTIMATE, "shieldwall",
@@ -441,6 +457,20 @@ public class AbilityRegistry {
         register(AbilitySlot.ULTIMATE, "paranoia",
                 deps -> new Paranoia(plugin, deps.cooldownManager(), deps.usageManager(), deps.teamManager(),
                         deps.combatService(), deps.debuffManager(), deps.matchManager(), configManager.get("paranoia")));
+        register(AbilitySlot.ULTIMATE, "interdict",
+                deps -> new Interdict(plugin, deps.cooldownManager(), deps.usageManager(), deps.teamManager(),
+                        configManager.get("interdict")));
+        register(AbilitySlot.ULTIMATE, "plaguewind",
+                deps -> new PlagueWind(plugin, deps.cooldownManager(), deps.usageManager(), deps.teamManager(),
+                        deps.combatService(), deps.debuffManager(), deps.playerHealthManager(),
+                        configManager.get("plaguewind")));
+        register(AbilitySlot.ULTIMATE, "martyrdom",
+                deps -> new Martyrdom(deps.cooldownManager(), deps.usageManager(),
+                        deps.playerHealthManager(), deps.damageBuffManager(), deps.shieldManager(),
+                        configManager.get("martyrdom")));
+        register(AbilitySlot.ULTIMATE, "trialbycombat",
+                deps -> new TrialByCombat(plugin, deps.cooldownManager(), deps.usageManager(), deps.teamManager(),
+                        deps.playerHealthManager(), configManager.get("trialbycombat")));
 
 
         // --- DEFAULTS ---

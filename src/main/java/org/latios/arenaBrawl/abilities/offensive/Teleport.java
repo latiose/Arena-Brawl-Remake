@@ -4,11 +4,10 @@ import org.bukkit.Location;
 import org.bukkit.Particle;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
-import org.bukkit.util.RayTraceResult;
-import org.bukkit.util.Vector;
 import org.latios.arenaBrawl.abilities.Ability;
 import org.latios.arenaBrawl.abilities.AbilityCost;
 import org.latios.arenaBrawl.abilities.AbilityStat;
+import org.latios.arenaBrawl.abilities.TeleportSafety;
 import org.latios.arenaBrawl.abilities.config.AbilityConfig;
 import org.latios.arenaBrawl.abilities.cost.EnergyCost;
 import org.latios.arenaBrawl.general.CombatService;
@@ -19,8 +18,6 @@ import org.latios.arenaBrawl.team.TeamManager;
 import java.util.List;
 
 public class Teleport implements Ability {
-
-    private static final double STEP_SIZE = 0.25;
 
     private final double maxDistance;
     private final double aoeHalfSize;
@@ -74,14 +71,16 @@ public class Teleport implements Ability {
     @Override
     public boolean activate(Player player) {
         Location origin = player.getLocation();
-        Vector direction = player.getEyeLocation().getDirection();
-        direction.normalize();
 
-        // Destination is the maximum range along the look direction. If that
-        // point is blocked, walk backwards from it until a free position is
-        // found, so the teleport always happens and always lands as far away
-        // as the look direction allows.
-        Location lastSafe = resolveDestination(player, direction);
+        // Follow the view ray, so aiming at the floor still lands on the
+        // surface the player is looking at. The ray stops before the first
+        // block it hits, so the teleport can never pass through the floor and
+        // end up underneath or outside the map.
+        Location lastSafe = TeleportSafety.findRayDestination(player, maxDistance);
+        if (lastSafe == null) {
+            player.sendMessage(MessageUtils.arenaPrefix() + MessageUtils.noValidBlock());
+            return false;
+        }
 
         lastSafe.setYaw(origin.getYaw());
         lastSafe.setPitch(origin.getPitch());
@@ -124,33 +123,5 @@ public class Teleport implements Ability {
         if (hitAny) {
             caster.getWorld().playSound(center, Sound.ENTITY_PLAYER_ATTACK_CRIT, 1.5f, 0.9f);
         }
-    }
-
-    private Location resolveDestination(Player player, Vector direction) {
-        Location eye = player.getEyeLocation();
-
-        for (double offset = 0.0; offset <= maxDistance; offset += STEP_SIZE) {
-            Location candidate = eye.clone()
-                    .add(direction.clone().multiply(maxDistance - offset));
-
-            if (!isBlocked(candidate) && isInWorld(candidate)) {
-                return candidate;
-            }
-        }
-
-        return eye.clone().add(direction.clone().multiply(STEP_SIZE));
-    }
-
-    private boolean isBlocked(Location destination) {
-        return destination.getBlock().getType().isSolid()
-                || destination.clone().add(0, 1, 0).getBlock().getType().isSolid();
-    }
-
-    private boolean isInWorld(Location location) {
-        if (location.getWorld() == null) {
-            return false;
-        }
-        int y = location.getBlockY();
-        return y >= location.getWorld().getMinHeight() && y < location.getWorld().getMaxHeight() - 1;
     }
 }

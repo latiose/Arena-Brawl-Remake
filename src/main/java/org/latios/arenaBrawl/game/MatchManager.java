@@ -22,6 +22,7 @@ import org.latios.arenaBrawl.abilities.offensive.KingsGuardEntityManager;
 import org.latios.arenaBrawl.abilities.offensive.SkeletonEntityManager;
 import org.latios.arenaBrawl.abilities.support.Bloodthirst;
 import org.latios.arenaBrawl.abilities.support.EtherealBodyManager;
+import org.latios.arenaBrawl.abilities.support.InfiniteShield;
 import org.latios.arenaBrawl.abilities.support.LifeBond;
 import org.latios.arenaBrawl.abilities.support.LifeLeechManager;
 import org.latios.arenaBrawl.abilities.support.Meditation;
@@ -607,6 +608,7 @@ public class MatchManager {
         damageBuffManager.clear(player);
         damageVulnerabilityManager.clear(player, false);
         shieldManager.clear(player);
+        orbitShieldManager.clear(player);
         energyModifierManager.clear(player);
         scavengerManager.clear(player);
         etherealBodyManager.clear(player);
@@ -632,6 +634,7 @@ public class MatchManager {
         Intervention.clear(player);
         Meditation.clear(player);
         Momentum.clear(player);
+        InfiniteShield.clear(player);
         SugarRush.clear(player);
         Boombastic.clear(player);
         Tempest.clear(player);

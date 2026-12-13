@@ -62,6 +62,7 @@ org.latios.arenaBrawl
 ├── cosmetics/                     # Cosmetic armor based on rating tier
 ├── rating/                        # Elo system + leaderboard
 ├── stats/                         # Persistent kills/wins/losses/coins
+├── ranks/                         # Chat/tab ranks, rank permissions and /rank
 └── upgrades/                      # Combat Upgrades (purchasable upgrades via coins)
 ```
 ## Match Lifecycle
@@ -404,6 +405,32 @@ Each player receives an individual, unshared scoreboard displaying:
 - Coins
 
 `losses` and `deaths` are deliberately hidden from the display despite being tracked internally.
+
+### Ranks
+
+`RankManager` stores each player's assigned rank in `ranks.yml` and applies it in only two places:
+
+- **Chat:** `[ADMIN] Name: message`, with the prefix and name in the rank color.
+- **Tab list:** the same prefix, but only while the player is *not* inside a match.
+
+The player's display name is never changed, so the prefix does not leak into nametags, death messages or anywhere else. Ranks can also grant Bukkit permissions through a `PermissionAttachment`.
+
+Ranks are declared in the `ranks` section of `config.yml`; `RankManager` loads them into `RankRegistry` at startup. Adding a rank is just another entry:
+
+```yaml
+ranks:
+  vip:
+    prefix: "[VIP]"
+    color: "AQUA"
+    weight: 100
+    show-in-tab: true
+    permissions:
+      - "arenabrawl.vip"
+```
+
+`color` accepts Minecraft names (`RED`, `AQUA`, `GOLD`...) or hex values such as `"#55FFFF"`. `default-for-ops: true` marks the rank that OP players receive automatically. Since `vip` has this id, it also unlocks the VIP-only coin reward in the Arena Challenger menu.
+
+`admin` is the automatic rank for OP players: as soon as someone is opped (in game or from the console) they get the `[ADMIN]` prefix and its permissions, and deopping restores their previous assigned rank. Admins manage assignments with `/rank list`, `/rank info [player]`, `/rank set <player> <rank>` and `/rank remove <player>`.
 
 ## Multi-Map System
 

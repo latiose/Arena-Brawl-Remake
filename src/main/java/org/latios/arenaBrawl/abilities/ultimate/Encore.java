@@ -67,7 +67,8 @@ public class Encore implements Ability {
 
     @Override
     public String getDescription() {
-        return "Resets the cooldowns of a targeted ally, including their ultimate, letting them perform one more time.";
+        return "Resets the cooldowns of a targeted ally, including their ultimate, letting them perform one more time. "
+                + "It cannot reset another Encore.";
     }
 
     @Override
@@ -92,8 +93,10 @@ public class Encore implements Ability {
             return false;
         }
 
-        cooldownManager.clearPlayer(target);
-        usageManager.resetPlayer(target);
+        // Never reset the target's own Encore ultimate: if they also have
+        // Encore, using this on them must not give them a second ultimate.
+        cooldownManager.clearPlayerExcept(target, "encore");
+        usageManager.resetPlayerExcept(target, "encore");
 
         LOCKED_UNTIL.put(player.getUniqueId(), System.currentTimeMillis() + lockMillis);
 
@@ -104,7 +107,7 @@ public class Encore implements Ability {
 
         drawEncore(target);
 
-        target.sendMessage(MessageUtils.arenaPrefix() + "§eEncore§e! Your abilities and ultimate have been reset.");
+        target.sendMessage(MessageUtils.arenaPrefix() + "§eEncore§e! Your abilities have been reset.");
 
         return true;
     }

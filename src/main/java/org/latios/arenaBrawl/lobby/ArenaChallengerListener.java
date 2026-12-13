@@ -9,6 +9,7 @@ import org.bukkit.event.inventory.InventoryClickEvent;
 import org.latios.arenaBrawl.hats.KeyManager;
 import org.latios.arenaBrawl.lobby.ArenaChallengerGUI.RewardType;
 import org.latios.arenaBrawl.lobby.ArenaChallengerGUI.TradeOption;
+import org.latios.arenaBrawl.ranks.RankManager;
 import org.latios.arenaBrawl.stats.PlayerStats;
 import org.latios.arenaBrawl.stats.StatsManager;
 
@@ -17,11 +18,14 @@ public class ArenaChallengerListener implements Listener {
     private final ArenaChallengerGUI gui;
     private final KeyManager keyManager;
     private final StatsManager statsManager;
+    private final RankManager rankManager;
 
-    public ArenaChallengerListener(ArenaChallengerGUI gui, KeyManager keyManager, StatsManager statsManager) {
+    public ArenaChallengerListener(ArenaChallengerGUI gui, KeyManager keyManager, StatsManager statsManager,
+                                   RankManager rankManager) {
         this.gui = gui;
         this.keyManager = keyManager;
         this.statsManager = statsManager;
+        this.rankManager = rankManager;
     }
 
     @EventHandler
@@ -36,6 +40,11 @@ public class ArenaChallengerListener implements Listener {
         TradeOption trade = ArenaChallengerGUI.getTrade(event.getRawSlot());
         if (trade == null) return;
 
+        if (trade.requiresVip() && !rankManager.hasRank(player, ArenaChallengerGUI.VIP_RANK_ID)) {
+            player.sendMessage("§cYou need the §bVIP §crank to claim this reward!");
+            return;
+        }
+
         PlayerStats stats = statsManager.getStats(player);
         if (stats.winStreak < trade.requiredStreak()) {
             player.sendMessage("§cYou need a win streak of §e" + trade.requiredStreak()
@@ -44,7 +53,9 @@ public class ArenaChallengerListener implements Listener {
         }
 
         claimReward(player, trade);
-        statsManager.resetWinStreak(player.getUniqueId());
+        if (trade.requiredStreak() > 0) {
+            statsManager.resetWinStreak(player.getUniqueId());
+        }
 
         player.playSound(player.getLocation(), Sound.ENTITY_PLAYER_LEVELUP, 1.0f, 1.2f);
         gui.refresh(event.getInventory(), player);

@@ -5,6 +5,7 @@ import org.bukkit.entity.Player;
 import org.latios.arenaBrawl.abilities.cost.CooldownCost;
 import org.latios.arenaBrawl.abilities.cost.EnergyCost;
 import org.latios.arenaBrawl.abilities.cost.UltimateCost;
+import org.latios.arenaBrawl.abilities.ultimate.Interdict;
 import org.latios.arenaBrawl.general.MessageUtils;
 
 import java.util.EnumMap;
@@ -56,6 +57,13 @@ public class AbilityManager {
 
         Ability ability = abilities.get(slot);
         AbilityCost cost = ability.getCost();
+
+        if (slot == AbilitySlot.ULTIMATE && Interdict.blocksUltimate(player)) {
+            int remaining = Interdict.getRemainingSeconds(player);
+            sendFailMessage(player, "§cYour ultimates are interdicted"
+                    + (remaining > 0 ? " for another " + remaining + "s" : "") + "!");
+            return false;
+        }
 
         if (!cost.canPay(player, slot)) {
             if (cost instanceof EnergyCost || cost.usesEnergy()) {
